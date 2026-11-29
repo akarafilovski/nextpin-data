@@ -31,6 +31,32 @@ python -m venv .venv
 .venv/Scripts/python -I tests/test_pipeline.py     # tests on a small invented map
 ```
 
+## All countries on one computer
+
+```sh
+.venv/Scripts/python -I run.py world --list       # what would be built, in which order
+.venv/Scripts/python -I run.py world              # build; start the same command again to continue
+.venv/Scripts/python -I run.py world --large      # also the extracts left for later (see below)
+```
+
+One extract at a time: download, check the checksum, build each of its countries in a separate process, check the
+files, delete the download. The Balkans come first, then the rest of Europe, then the other continents, smallest
+first. Everything is in `world/` (not in git): output in `v1/`, `state.json` (done, failed, later), `world.log`,
+`stats/`.
+
+- Finished countries are skipped. A failed one is noted and tried again at the next start, three times in all
+  (`--retry-failed` for more). After five failed downloads in a row the run stops.
+- It stops before less than 15 GB would be free (`--min-free`). Create the file `world/STOP` to stop after the extract
+  in progress. On Windows it asks the system not to sleep while it runs.
+- Extracts over 2500 MB are marked `later` because of memory (`--max-mb`, `--large`). Today: Canada, France, Germany,
+  Russia and the United States (51 parts, which are merged in memory and need more than a 12 GB computer has).
+- **Downloads are paced**: 40 files, then one an hour (`--burst`, `--per-hour`). Geofabrik's operator described this
+  limit in [2018](https://help.openstreetmap.org/questions/64487/what-is-geofabrik-download-request-rate-limit/) as
+  not advertised and open to change. On "too many requests" the run waits an hour. Geofabrik also
+  [asks](https://blog.geofabrik.de/index.php/2025/09/10/download-responsibly/) those who want the whole planet to take
+  the [planet file](https://planet.openstreetmap.org/) instead of fetching it piece by piece, and recommends updates
+  by change files over repeated full downloads. So do not repeat a full run without need.
+
 `-I` keeps the working directory off Python's import path; downloads are untrusted files and are only ever read as
 data. The only package installed is `osmium` 4.3.2 (pyosmium); pip also installed what it depends on (`requests`,
 `certifi`, `charset-normalizer`, `idna`, `urllib3`).
@@ -40,6 +66,7 @@ data. The only package installed is `osmium` 4.3.2 (pyosmium); pip also installe
 | `src/nextpin_data/` | the pipeline | yes |
 | `cache/` | Geofabrik downloads, checked against their `.md5`, reused until `--refresh` | no |
 | `public/v1/` | the output | no |
+| `world/` | the whole world build: output, downloads, state, log | no |
 | `stats/` | measurements of the last build of each country | no |
 | `countries.json` | published countries, region level, special cases | yes |
 | `state/` | extract sizes for batching; `manifest.json` of the last publication (written by CI) | yes |
@@ -197,6 +224,11 @@ So Pages can hold a first set of countries, **not all countries**.
 
 ## Measured (2026-11-29, data of 2026-11-28, Windows PC)
 
+The byte counts in this table are from before the output was made smaller. Since then, MK, AL and GR together:
+26.84 to 25.47 MB (gzip 9.41 to 8.62 MB). Built with `run.py world`: Kosovo 30.9 MB download, 1,952 settlements,
+1,157 town files, 2.3 MB, peak memory 1.61 GB; Montenegro 34.8 MB, 3,969, 1,652, 3.2 MB, 1.61 GB. Each took under
+30 s with download and check. Neither has a region in its index yet (no boundary used at the default level 4).
+
 | | North Macedonia | Albania | Greece |
 |---|---|---|---|
 | Download | 30.0 MB | 54.6 MB | 343.6 MB |
@@ -216,10 +248,10 @@ Build times of the same files varied between runs on this PC (for example Macedo
 ## Estimate for all countries (not measured)
 
 - Download: 240-odd extracts, about 79 GB each week (sizes in `state/extract-sizes.json`).
-- Output: roughly 1.5 to 2.7 million town files, 5 to 12 GB (2 to 4 GB gzipped), from two rough methods:
-  6.3% of the download size as measured here, and about 4.1 million settlement objects in
+- Output: roughly 1.5 to 2.7 million town files, 4 to 10 GB (1.5 to 3.5 GB gzipped), from two rough methods:
+  6.3% of the download size as measured on five small countries, and about 4.1 million settlement objects in
   [taginfo](https://taginfo.openstreetmap.org/tags/place=village) at about 1.2 KB each, with a margin for richer
-  countries.
+  countries. Small files take about 1.5 times their size on an NTFS disk.
 - Build: 6 to 12 runner hours a week; use about 20 batches.
 
 ## Before building all countries
@@ -228,5 +260,6 @@ Build times of the same files varied between runs on this PC (for example Macedo
 2. Split large indexes (by first letters, or cities and towns apart from villages) and add a worldwide city index.
    Greece is already 506 KB gzipped; the largest countries would be many megabytes.
 3. Try one large extract (2 GB or more) and the multi-part United States to measure memory.
-4. Check every country boundary: only MK, AL and GR have been built. The mappings added in `countries.json`
+4. Check every country boundary: only MK, AL, GR, XK and ME have been built. The mappings added in `countries.json`
    (Caribbean islands, Comoros, Saudi Arabia, United States parts) have not been built.
+5. Set the region level per country (`countries.json`) where the default level 4 gives no or unhelpful regions.

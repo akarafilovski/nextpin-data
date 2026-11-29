@@ -9,7 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'src'))
 
-from nextpin_data import cli, countries  # noqa: E402
+from nextpin_data import cli, countries, world  # noqa: E402
 from nextpin_data.carry import carry, http_get  # noqa: E402
 from nextpin_data.geo import Area, distance  # noqa: E402
 from nextpin_data.text import clean, web_address  # noqa: E402
@@ -306,6 +306,70 @@ class Countries(unittest.TestCase):
     def test_batches_keep_shared_files_together(self):
         batches = cli.plan_batches(['MK', 'QA', 'AE'], self.index, 5)
         self.assertEqual(sorted(batches), ['AE QA', 'MK'])
+
+
+class World(unittest.TestCase):
+    def test_order(self):
+        index = {'europe': {}, 'asia': {},
+                 'big': {'parent': 'asia', 'iso3166-1:alpha2': ['JP']},
+                 'serbia': {'parent': 'europe', 'iso3166-1:alpha2': ['RS']},
+                 'malta': {'parent': 'europe', 'iso3166-1:alpha2': ['MT']},
+                 'macedonia': {'parent': 'europe', 'iso3166-1:alpha2': ['MK']}}
+        groups, unknown = world.make_groups(['JP', 'MT', 'RS', 'MK', 'QQ'], index, {'big': 1, 'malta': 9})
+        self.assertEqual([g.codes[0] for g in groups], ['MK', 'RS', 'MT', 'JP'])
+        self.assertEqual(list(unknown), ['QQ'])
+
+    def test_pacing(self):
+        self.assertEqual(world.wait_before_download([], 0, 2, 1), 0)
+        self.assertEqual(world.wait_before_download([0], 0, 2, 1), 0)
+        self.assertEqual(world.wait_before_download([0, 0], 0, 2, 1), 3600)
+        self.assertEqual(world.wait_before_download([0, 0], 1800, 2, 1), 1800)
+        self.assertEqual(world.wait_before_download([0, 0], 3600, 2, 1), 0)
+        self.assertEqual(world.wait_before_download([0, 0], 0, 2, 0), 0)
+
+    def test_run_continues_after_failures_and_resumes(self):
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder, True)
+        fetched, built = [], []
+        index = {name: {'iso3166-1:alpha2': [code]} for name, code in (('broken', 'ZZ'), ('tiny', 'XT'), ('huge', 'XH'))}
+        for module, name in ((world.download, 'load_index'), (world.download, 'fetch'), (world.countries, 'extracts_for'),
+                             (world, 'PAUSE'), (world, 'SIZES')):
+            self.addCleanup(setattr, module, name, getattr(module, name))
+
+        def fetch(cache, index, extract):
+            fetched.append(extract)
+            if extract == 'broken':
+                raise ValueError('damaged')
+            return FIXTURE, {'extract': extract, 'bytes': 1}
+
+        def build(run, codes):
+            built.extend(codes)
+            return cli.main(['build', *codes, '--input', str(FIXTURE), '--out', str(run.out), '--stats', str(run.stats)])
+
+        self.addCleanup(setattr, world.Run, 'build', world.Run.build)
+        self.addCleanup(setattr, world.Run, 'check', world.Run.check)
+        check = world.Run.check
+        # A build from a local file notes only the file's name as its source.
+        world.Run.check = lambda run, code, sources: check(run, code, [{'extract': FIXTURE.name}])
+        world.Run.build = build
+        world.download.load_index = lambda cache: index
+        world.download.fetch = fetch
+        world.countries.extracts_for = lambda code, index: [n for n, p in index.items() if code in p['iso3166-1:alpha2']]
+        world.PAUSE = 0
+        world.SIZES = folder / 'sizes.json'
+        world.SIZES.write_text('{"huge": 9000, "broken": 1, "tiny": 2}', encoding='utf-8')
+        command = ['world', 'ZZ', 'XT', 'XH', '--dir', str(folder / 'world'), '--min-free', '0']
+        self.assertEqual(cli.main(command), 1)
+        state = read(folder / 'world' / 'state.json')['countries']
+        self.assertEqual({c: v['status'] for c, v in state.items()}, {'ZZ': 'failed', 'XT': 'done', 'XH': 'later'})
+        self.assertEqual(list(read(folder / 'world' / 'v1' / 'manifest.json')['countries']), ['XT'])
+        fetched.clear()
+        cli.main(command)
+        self.assertEqual((fetched, built), (['broken'], ['XT']))
+        # Not enough free space: nothing is fetched.
+        fetched.clear()
+        self.assertEqual(cli.main(command[:-1] + ['100000000']), 2)
+        self.assertEqual(fetched, [])
 
 
 if __name__ == '__main__':

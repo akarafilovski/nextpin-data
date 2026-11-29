@@ -1,4 +1,4 @@
-"""Commands: build, manifest, validate, carry, list, plan."""
+"""Commands: build, manifest, validate, carry, list, plan, world."""
 import argparse
 import json
 import sys
@@ -11,6 +11,7 @@ from .build import build_country, write_manifest
 from .carry import carry as carry_over
 from .extract import Collected, collect
 from .validate import check_all
+from .world import world
 
 ROOT = Path(__file__).resolve().parents[2]
 SIZES = ROOT / 'state' / 'extract-sizes.json'
@@ -186,6 +187,18 @@ def main(argv):
     sub.add_argument('countries', nargs='*', metavar='CC')
     sub.add_argument('--all', action='store_true')
     sub.add_argument('--batches', type=int, default=3)
+
+    sub = commands.add_parser('world', help='build all countries one by one on this computer; can be resumed')
+    sub.set_defaults(function=world)
+    sub.add_argument('countries', nargs='*', metavar='CC', help='default: all')
+    sub.add_argument('--dir', default=str(ROOT / 'world'), help='folder for output, downloads, state and log')
+    sub.add_argument('--min-free', type=float, default=15, help='stop when less than this many GB would stay free')
+    sub.add_argument('--max-mb', type=float, default=2500, help='leave larger extracts for later (memory)')
+    sub.add_argument('--large', action='store_true', help='also build the extracts left for later')
+    sub.add_argument('--burst', type=int, default=40, help='downloads allowed before the pace applies')
+    sub.add_argument('--per-hour', type=float, default=1, help='downloads an hour after the burst; 0 = no pacing')
+    sub.add_argument('--retry-failed', action='store_true', help='try again what already failed three times')
+    sub.add_argument('--list', action='store_true', help='show what would be built, in order, and do nothing')
 
     args = parser.parse_args(argv)
     try:
