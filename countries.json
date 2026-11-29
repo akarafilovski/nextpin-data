@@ -1,0 +1,11 @@
+{
+  "published": ["MK", "AL", "GR"],
+  "countries": {
+    "GR": {"regionLevel": 5},
+    "XK": {"extracts": ["kosovo"]},
+    "SM": {"extracts": ["italy"]},
+    "VA": {"extracts": ["italy"]},
+    "PF": {"extracts": ["polynesie-francaise"]},
+    "US": {"childrenOf": "us"}
+  }
+}

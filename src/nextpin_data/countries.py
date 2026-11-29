@@ -1,0 +1,43 @@
+"""Which extract(s) hold a country, and at which boundary level its regions are."""
+import json
+import re
+from pathlib import Path
+
+CONFIG = Path(__file__).resolve().parents[2] / 'countries.json'
+DEFAULT_REGION_LEVEL = 4
+
+
+def config():
+    return json.loads(CONFIG.read_text(encoding='utf-8'))
+
+
+def check_code(code):
+    code = code.upper()
+    if not re.fullmatch('[A-Z]{2}', code):
+        raise ValueError(f'not a two letter country code: {code!r}')
+    return code
+
+
+def region_level(code):
+    return config()['countries'].get(code, {}).get('regionLevel', DEFAULT_REGION_LEVEL)
+
+
+def extracts_for(code, index):
+    rule = config()['countries'].get(code, {})
+    if 'extracts' in rule:
+        return rule['extracts']
+    if 'childrenOf' in rule:
+        parts = sorted(ident for ident, props in index.items() if props.get('parent') == rule['childrenOf'])
+        if not parts:
+            raise ValueError(f'no extracts below {rule["childrenOf"]}')
+        return parts
+    holding = [(len(props['iso3166-1:alpha2']), ident) for ident, props in index.items()
+               if code in props.get('iso3166-1:alpha2', ())]
+    if not holding:
+        raise ValueError(f'no extract known for {code}; add it to countries.json')
+    return [min(holding)[1]]
+
+
+def all_codes(index):
+    codes = {c for props in index.values() for c in props.get('iso3166-1:alpha2', ())}
+    return sorted(codes | set(config()['countries']))

@@ -1,0 +1,18 @@
+Attribution
+===========
+
+Map data (c) OpenStreetMap contributors, available under the Open Database License (ODbL).
+https://www.openstreetmap.org/copyright
+
+Extracts of OpenStreetMap data are downloaded from Geofabrik GmbH: https://download.geofabrik.de/
+The exact source file of every country, with its checksum and the date of the data, is listed in manifest.json.
+
+Changes made to the OpenStreetMap data: selection of settlements and of places in a fixed list of categories,
+at most 120 places per category around each settlement, positions of areas reduced to one point, free text
+shortened or left out, only http(s) web addresses kept, and reformatting into JSON files.
+
+What an app showing this data should display:
+  "(c) OpenStreetMap contributors, available under the Open Database License."
+  linked to https://www.openstreetmap.org/copyright
+
+Report mistakes in the map itself at https://www.openstreetmap.org/

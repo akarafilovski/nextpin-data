@@ -1,0 +1,814 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="make_fixture">
+ <node id="1" version="1" lat="40.0000000" lon="20.0000000">
+ </node>
+ <node id="2" version="1" lat="40.0000000" lon="22.0000000">
+ </node>
+ <node id="3" version="1" lat="42.0000000" lon="22.0000000">
+ </node>
+ <node id="4" version="1" lat="42.0000000" lon="20.0000000">
+ </node>
+ <node id="20" version="1" lat="40.0000000" lon="20.0000000">
+ </node>
+ <node id="21" version="1" lat="40.0000000" lon="21.2000000">
+ </node>
+ <node id="22" version="1" lat="42.0000000" lon="21.2000000">
+ </node>
+ <node id="23" version="1" lat="42.0000000" lon="20.0000000">
+ </node>
+ <node id="30" version="1" lat="40.9900000" lon="20.9900000">
+ </node>
+ <node id="31" version="1" lat="40.9900000" lon="21.0100000">
+ </node>
+ <node id="32" version="1" lat="41.0100000" lon="21.0100000">
+ </node>
+ <node id="33" version="1" lat="41.0100000" lon="20.9900000">
+ </node>
+ <node id="40" version="1" lat="41.4990000" lon="21.4990000">
+ </node>
+ <node id="41" version="1" lat="41.4990000" lon="21.5010000">
+ </node>
+ <node id="42" version="1" lat="41.5010000" lon="21.5010000">
+ </node>
+ <node id="43" version="1" lat="41.5010000" lon="21.4990000">
+ </node>
+ <node id="50" version="1" lat="41.0020000" lon="21.0020000">
+ </node>
+ <node id="51" version="1" lat="41.0020000" lon="21.0060000">
+ </node>
+ <node id="52" version="1" lat="41.0040000" lon="21.0060000">
+ </node>
+ <node id="53" version="1" lat="41.0040000" lon="21.0020000">
+ </node>
+ <node id="60" version="1" lat="40.9960000" lon="20.9960000">
+ </node>
+ <node id="61" version="1" lat="40.9960000" lon="20.9980000">
+ </node>
+ <node id="62" version="1" lat="40.9980000" lon="20.9980000">
+ </node>
+ <node id="63" version="1" lat="40.9980000" lon="20.9960000">
+ </node>
+ <node id="1000" version="1" lat="41.0000000" lon="21.0000000">
+  <tag k="place" v="town"/>
+  <tag k="name" v="Град"/>
+  <tag k="population" v="12 000"/>
+  <tag k="wikidata" v="Q10"/>
+  <tag k="name:en" v="Grad"/>
+  <tag k="name:sq" v="Qyteti"/>
+ </node>
+ <node id="1001" version="1" lat="41.5000000" lon="21.5000000">
+  <tag k="place" v="village"/>
+  <tag k="name" v="Selo"/>
+ </node>
+ <node id="1002" version="1" lat="41.9000000" lon="20.1000000">
+  <tag k="place" v="hamlet"/>
+  <tag k="name" v="Empty"/>
+ </node>
+ <node id="1003" version="1" lat="43.0000000" lon="21.0000000">
+  <tag k="place" v="town"/>
+  <tag k="name" v="Abroad"/>
+ </node>
+ <node id="1004" version="1" lat="41.2000000" lon="21.2000000">
+  <tag k="place" v="suburb"/>
+  <tag k="name" v="Suburb"/>
+ </node>
+ <node id="1005" version="1" lat="41.3000000" lon="21.3000000">
+  <tag k="place" v="village"/>
+ </node>
+ <node id="2000" version="1" lat="41.0010000" lon="21.0000000">
+  <tag k="amenity" v="cafe"/>
+  <tag k="name" v="Plain"/>
+ </node>
+ <node id="2001" version="1" lat="41.0050000" lon="21.0000000">
+  <tag k="amenity" v="cafe"/>
+  <tag k="name" v="Rich"/>
+  <tag k="opening_hours" v="Mo-Su 08:00-22:00"/>
+  <tag k="website" v="www.example.org"/>
+  <tag k="outdoor_seating" v="yes"/>
+  <tag k="wheelchair" v="yes"/>
+  <tag k="cuisine" v="coffee_shop;cake"/>
+ </node>
+ <node id="2002" version="1" lat="41.0100000" lon="21.0000000">
+  <tag k="amenity" v="cafe"/>
+  <tag k="name" v="Кафе"/>
+  <tag k="wikidata" v="Q1"/>
+  <tag k="name:en" v="Known"/>
+ </node>
+ <node id="2003" version="1" lat="41.0010000" lon="21.0010000">
+  <tag k="amenity" v="fast_food"/>
+  <tag k="name" v="Quick"/>
+  <tag k="website" v="javascript:alert(1)"/>
+  <tag k="opening_hours" v="Mo 08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,08:00-09:00,"/>
+ </node>
+ <node id="2004" version="1" lat="41.0010000" lon="21.0020000">
+  <tag k="shop" v="bakery"/>
+  <tag k="name" v="  Bread &#9; shop  "/>
+ </node>
+ <node id="2005" version="1" lat="41.0010000" lon="21.0030000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="Church"/>
+ </node>
+ <node id="2006" version="1" lat="41.0010000" lon="21.0040000">
+  <tag k="historic" v="monastery"/>
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="Monastery"/>
+ </node>
+ <node id="2007" version="1" lat="41.0010000" lon="21.0050000">
+  <tag k="historic" v="castle"/>
+  <tag k="tourism" v="museum"/>
+  <tag k="name" v="Castle museum"/>
+ </node>
+ <node id="2008" version="1" lat="41.0010000" lon="21.0060000">
+  <tag k="tourism" v="viewpoint"/>
+  <tag k="name" v="View"/>
+ </node>
+ <node id="2009" version="1" lat="41.0010000" lon="21.0070000">
+  <tag k="amenity" v="cafe"/>
+ </node>
+ <node id="2010" version="1" lat="41.0010000" lon="21.0080000">
+  <tag k="amenity" v="bank"/>
+  <tag k="name" v="Bank"/>
+ </node>
+ <node id="2011" version="1" lat="41.0400000" lon="21.0000000">
+  <tag k="amenity" v="cafe"/>
+  <tag k="name" v="Far away"/>
+ </node>
+ <node id="3000" version="1" lat="41.5000000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R00"/>
+ </node>
+ <node id="3001" version="1" lat="41.5000500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R01"/>
+ </node>
+ <node id="3002" version="1" lat="41.5001000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R02"/>
+ </node>
+ <node id="3003" version="1" lat="41.5001500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R03"/>
+ </node>
+ <node id="3004" version="1" lat="41.5002000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R04"/>
+ </node>
+ <node id="3005" version="1" lat="41.5002500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R05"/>
+ </node>
+ <node id="3006" version="1" lat="41.5003000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R06"/>
+ </node>
+ <node id="3007" version="1" lat="41.5003500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R07"/>
+ </node>
+ <node id="3008" version="1" lat="41.5004000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R08"/>
+ </node>
+ <node id="3009" version="1" lat="41.5004500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R09"/>
+ </node>
+ <node id="3010" version="1" lat="41.5005000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R10"/>
+ </node>
+ <node id="3011" version="1" lat="41.5005500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R11"/>
+ </node>
+ <node id="3012" version="1" lat="41.5006000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R12"/>
+ </node>
+ <node id="3013" version="1" lat="41.5006500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R13"/>
+ </node>
+ <node id="3014" version="1" lat="41.5007000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R14"/>
+ </node>
+ <node id="3015" version="1" lat="41.5007500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R15"/>
+ </node>
+ <node id="3016" version="1" lat="41.5008000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R16"/>
+ </node>
+ <node id="3017" version="1" lat="41.5008500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R17"/>
+ </node>
+ <node id="3018" version="1" lat="41.5009000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R18"/>
+ </node>
+ <node id="3019" version="1" lat="41.5009500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R19"/>
+ </node>
+ <node id="3020" version="1" lat="41.5010000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R20"/>
+ </node>
+ <node id="3021" version="1" lat="41.5010500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R21"/>
+ </node>
+ <node id="3022" version="1" lat="41.5011000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R22"/>
+ </node>
+ <node id="3023" version="1" lat="41.5011500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R23"/>
+ </node>
+ <node id="3024" version="1" lat="41.5012000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R24"/>
+ </node>
+ <node id="3025" version="1" lat="41.5012500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R25"/>
+ </node>
+ <node id="3026" version="1" lat="41.5013000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R26"/>
+ </node>
+ <node id="3027" version="1" lat="41.5013500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R27"/>
+ </node>
+ <node id="3028" version="1" lat="41.5014000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R28"/>
+ </node>
+ <node id="3029" version="1" lat="41.5014500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R29"/>
+ </node>
+ <node id="3030" version="1" lat="41.5015000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R30"/>
+ </node>
+ <node id="3031" version="1" lat="41.5015500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R31"/>
+ </node>
+ <node id="3032" version="1" lat="41.5016000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R32"/>
+ </node>
+ <node id="3033" version="1" lat="41.5016500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R33"/>
+ </node>
+ <node id="3034" version="1" lat="41.5017000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R34"/>
+ </node>
+ <node id="3035" version="1" lat="41.5017500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R35"/>
+ </node>
+ <node id="3036" version="1" lat="41.5018000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R36"/>
+ </node>
+ <node id="3037" version="1" lat="41.5018500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R37"/>
+ </node>
+ <node id="3038" version="1" lat="41.5019000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R38"/>
+ </node>
+ <node id="3039" version="1" lat="41.5019500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R39"/>
+ </node>
+ <node id="3040" version="1" lat="41.5020000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R40"/>
+ </node>
+ <node id="3041" version="1" lat="41.5020500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R41"/>
+ </node>
+ <node id="3042" version="1" lat="41.5021000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R42"/>
+ </node>
+ <node id="3043" version="1" lat="41.5021500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R43"/>
+ </node>
+ <node id="3044" version="1" lat="41.5022000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R44"/>
+ </node>
+ <node id="3045" version="1" lat="41.5022500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R45"/>
+ </node>
+ <node id="3046" version="1" lat="41.5023000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R46"/>
+ </node>
+ <node id="3047" version="1" lat="41.5023500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R47"/>
+ </node>
+ <node id="3048" version="1" lat="41.5024000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R48"/>
+ </node>
+ <node id="3049" version="1" lat="41.5024500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R49"/>
+ </node>
+ <node id="3050" version="1" lat="41.5025000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R50"/>
+ </node>
+ <node id="3051" version="1" lat="41.5025500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R51"/>
+ </node>
+ <node id="3052" version="1" lat="41.5026000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R52"/>
+ </node>
+ <node id="3053" version="1" lat="41.5026500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R53"/>
+ </node>
+ <node id="3054" version="1" lat="41.5027000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R54"/>
+ </node>
+ <node id="3055" version="1" lat="41.5027500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R55"/>
+ </node>
+ <node id="3056" version="1" lat="41.5028000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R56"/>
+ </node>
+ <node id="3057" version="1" lat="41.5028500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R57"/>
+ </node>
+ <node id="3058" version="1" lat="41.5029000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R58"/>
+ </node>
+ <node id="3059" version="1" lat="41.5029500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R59"/>
+ </node>
+ <node id="3060" version="1" lat="41.5030000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R60"/>
+ </node>
+ <node id="3061" version="1" lat="41.5030500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R61"/>
+ </node>
+ <node id="3062" version="1" lat="41.5031000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R62"/>
+ </node>
+ <node id="3063" version="1" lat="41.5031500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R63"/>
+ </node>
+ <node id="3064" version="1" lat="41.5032000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R64"/>
+ </node>
+ <node id="3065" version="1" lat="41.5032500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R65"/>
+ </node>
+ <node id="3066" version="1" lat="41.5033000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R66"/>
+ </node>
+ <node id="3067" version="1" lat="41.5033500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R67"/>
+ </node>
+ <node id="3068" version="1" lat="41.5034000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R68"/>
+ </node>
+ <node id="3069" version="1" lat="41.5034500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R69"/>
+ </node>
+ <node id="3070" version="1" lat="41.5035000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R70"/>
+ </node>
+ <node id="3071" version="1" lat="41.5035500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R71"/>
+ </node>
+ <node id="3072" version="1" lat="41.5036000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R72"/>
+ </node>
+ <node id="3073" version="1" lat="41.5036500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R73"/>
+ </node>
+ <node id="3074" version="1" lat="41.5037000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R74"/>
+ </node>
+ <node id="3075" version="1" lat="41.5037500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R75"/>
+ </node>
+ <node id="3076" version="1" lat="41.5038000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R76"/>
+ </node>
+ <node id="3077" version="1" lat="41.5038500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R77"/>
+ </node>
+ <node id="3078" version="1" lat="41.5039000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R78"/>
+ </node>
+ <node id="3079" version="1" lat="41.5039500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R79"/>
+ </node>
+ <node id="3080" version="1" lat="41.5040000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R80"/>
+ </node>
+ <node id="3081" version="1" lat="41.5040500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R81"/>
+ </node>
+ <node id="3082" version="1" lat="41.5041000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R82"/>
+ </node>
+ <node id="3083" version="1" lat="41.5041500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R83"/>
+ </node>
+ <node id="3084" version="1" lat="41.5042000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R84"/>
+ </node>
+ <node id="3085" version="1" lat="41.5042500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R85"/>
+ </node>
+ <node id="3086" version="1" lat="41.5043000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R86"/>
+ </node>
+ <node id="3087" version="1" lat="41.5043500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R87"/>
+ </node>
+ <node id="3088" version="1" lat="41.5044000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R88"/>
+ </node>
+ <node id="3089" version="1" lat="41.5044500" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="R89"/>
+ </node>
+ <node id="3100" version="1" lat="41.5100000" lon="21.5000000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K00"/>
+  <tag k="wikidata" v="Q500"/>
+ </node>
+ <node id="3101" version="1" lat="41.5100000" lon="21.5000500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K01"/>
+  <tag k="wikidata" v="Q501"/>
+ </node>
+ <node id="3102" version="1" lat="41.5100000" lon="21.5001000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K02"/>
+  <tag k="wikidata" v="Q502"/>
+ </node>
+ <node id="3103" version="1" lat="41.5100000" lon="21.5001500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K03"/>
+  <tag k="wikidata" v="Q503"/>
+ </node>
+ <node id="3104" version="1" lat="41.5100000" lon="21.5002000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K04"/>
+  <tag k="wikidata" v="Q504"/>
+ </node>
+ <node id="3105" version="1" lat="41.5100000" lon="21.5002500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K05"/>
+  <tag k="wikidata" v="Q505"/>
+ </node>
+ <node id="3106" version="1" lat="41.5100000" lon="21.5003000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K06"/>
+  <tag k="wikidata" v="Q506"/>
+ </node>
+ <node id="3107" version="1" lat="41.5100000" lon="21.5003500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K07"/>
+  <tag k="wikidata" v="Q507"/>
+ </node>
+ <node id="3108" version="1" lat="41.5100000" lon="21.5004000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K08"/>
+  <tag k="wikidata" v="Q508"/>
+ </node>
+ <node id="3109" version="1" lat="41.5100000" lon="21.5004500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K09"/>
+  <tag k="wikidata" v="Q509"/>
+ </node>
+ <node id="3110" version="1" lat="41.5100000" lon="21.5005000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K10"/>
+  <tag k="wikidata" v="Q510"/>
+ </node>
+ <node id="3111" version="1" lat="41.5100000" lon="21.5005500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K11"/>
+  <tag k="wikidata" v="Q511"/>
+ </node>
+ <node id="3112" version="1" lat="41.5100000" lon="21.5006000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K12"/>
+  <tag k="wikidata" v="Q512"/>
+ </node>
+ <node id="3113" version="1" lat="41.5100000" lon="21.5006500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K13"/>
+  <tag k="wikidata" v="Q513"/>
+ </node>
+ <node id="3114" version="1" lat="41.5100000" lon="21.5007000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K14"/>
+  <tag k="wikidata" v="Q514"/>
+ </node>
+ <node id="3115" version="1" lat="41.5100000" lon="21.5007500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K15"/>
+  <tag k="wikidata" v="Q515"/>
+ </node>
+ <node id="3116" version="1" lat="41.5100000" lon="21.5008000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K16"/>
+  <tag k="wikidata" v="Q516"/>
+ </node>
+ <node id="3117" version="1" lat="41.5100000" lon="21.5008500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K17"/>
+  <tag k="wikidata" v="Q517"/>
+ </node>
+ <node id="3118" version="1" lat="41.5100000" lon="21.5009000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K18"/>
+  <tag k="wikidata" v="Q518"/>
+ </node>
+ <node id="3119" version="1" lat="41.5100000" lon="21.5009500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K19"/>
+  <tag k="wikidata" v="Q519"/>
+ </node>
+ <node id="3120" version="1" lat="41.5100000" lon="21.5010000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K20"/>
+  <tag k="wikidata" v="Q520"/>
+ </node>
+ <node id="3121" version="1" lat="41.5100000" lon="21.5010500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K21"/>
+  <tag k="wikidata" v="Q521"/>
+ </node>
+ <node id="3122" version="1" lat="41.5100000" lon="21.5011000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K22"/>
+  <tag k="wikidata" v="Q522"/>
+ </node>
+ <node id="3123" version="1" lat="41.5100000" lon="21.5011500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K23"/>
+  <tag k="wikidata" v="Q523"/>
+ </node>
+ <node id="3124" version="1" lat="41.5100000" lon="21.5012000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K24"/>
+  <tag k="wikidata" v="Q524"/>
+ </node>
+ <node id="3125" version="1" lat="41.5100000" lon="21.5012500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K25"/>
+  <tag k="wikidata" v="Q525"/>
+ </node>
+ <node id="3126" version="1" lat="41.5100000" lon="21.5013000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K26"/>
+  <tag k="wikidata" v="Q526"/>
+ </node>
+ <node id="3127" version="1" lat="41.5100000" lon="21.5013500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K27"/>
+  <tag k="wikidata" v="Q527"/>
+ </node>
+ <node id="3128" version="1" lat="41.5100000" lon="21.5014000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K28"/>
+  <tag k="wikidata" v="Q528"/>
+ </node>
+ <node id="3129" version="1" lat="41.5100000" lon="21.5014500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K29"/>
+  <tag k="wikidata" v="Q529"/>
+ </node>
+ <node id="3130" version="1" lat="41.5100000" lon="21.5015000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K30"/>
+  <tag k="wikidata" v="Q530"/>
+ </node>
+ <node id="3131" version="1" lat="41.5100000" lon="21.5015500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K31"/>
+  <tag k="wikidata" v="Q531"/>
+ </node>
+ <node id="3132" version="1" lat="41.5100000" lon="21.5016000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K32"/>
+  <tag k="wikidata" v="Q532"/>
+ </node>
+ <node id="3133" version="1" lat="41.5100000" lon="21.5016500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K33"/>
+  <tag k="wikidata" v="Q533"/>
+ </node>
+ <node id="3134" version="1" lat="41.5100000" lon="21.5017000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K34"/>
+  <tag k="wikidata" v="Q534"/>
+ </node>
+ <node id="3135" version="1" lat="41.5100000" lon="21.5017500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K35"/>
+  <tag k="wikidata" v="Q535"/>
+ </node>
+ <node id="3136" version="1" lat="41.5100000" lon="21.5018000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K36"/>
+  <tag k="wikidata" v="Q536"/>
+ </node>
+ <node id="3137" version="1" lat="41.5100000" lon="21.5018500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K37"/>
+  <tag k="wikidata" v="Q537"/>
+ </node>
+ <node id="3138" version="1" lat="41.5100000" lon="21.5019000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K38"/>
+  <tag k="wikidata" v="Q538"/>
+ </node>
+ <node id="3139" version="1" lat="41.5100000" lon="21.5019500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K39"/>
+  <tag k="wikidata" v="Q539"/>
+ </node>
+ <node id="3140" version="1" lat="41.5100000" lon="21.5020000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K40"/>
+  <tag k="wikidata" v="Q540"/>
+ </node>
+ <node id="3141" version="1" lat="41.5100000" lon="21.5020500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K41"/>
+  <tag k="wikidata" v="Q541"/>
+ </node>
+ <node id="3142" version="1" lat="41.5100000" lon="21.5021000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K42"/>
+  <tag k="wikidata" v="Q542"/>
+ </node>
+ <node id="3143" version="1" lat="41.5100000" lon="21.5021500">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K43"/>
+  <tag k="wikidata" v="Q543"/>
+ </node>
+ <node id="3144" version="1" lat="41.5100000" lon="21.5022000">
+  <tag k="amenity" v="restaurant"/>
+  <tag k="name" v="K44"/>
+  <tag k="wikidata" v="Q544"/>
+ </node>
+ <way id="10" version="1">
+  <nd ref="1"/>
+  <nd ref="2"/>
+  <nd ref="3"/>
+ </way>
+ <way id="11" version="1">
+  <nd ref="3"/>
+  <nd ref="4"/>
+  <nd ref="1"/>
+ </way>
+ <way id="12" version="1">
+  <nd ref="20"/>
+  <nd ref="21"/>
+  <nd ref="22"/>
+  <nd ref="23"/>
+  <nd ref="20"/>
+ </way>
+ <way id="13" version="1">
+  <nd ref="30"/>
+  <nd ref="31"/>
+  <nd ref="32"/>
+  <nd ref="33"/>
+  <nd ref="30"/>
+ </way>
+ <way id="14" version="1">
+  <nd ref="40"/>
+  <nd ref="41"/>
+  <nd ref="42"/>
+  <nd ref="43"/>
+  <nd ref="40"/>
+  <tag k="place" v="village"/>
+  <tag k="name" v="Selo"/>
+ </way>
+ <way id="15" version="1">
+  <nd ref="50"/>
+  <nd ref="51"/>
+  <nd ref="52"/>
+  <nd ref="53"/>
+  <nd ref="50"/>
+  <tag k="natural" v="beach"/>
+  <tag k="name" v="Sand"/>
+ </way>
+ <way id="16" version="1">
+  <nd ref="60"/>
+  <nd ref="61"/>
+  <nd ref="62"/>
+  <nd ref="63"/>
+  <nd ref="60"/>
+ </way>
+ <relation id="100" version="1">
+  <member type="way" ref="10" role="outer"/>
+  <member type="way" ref="11" role="outer"/>
+  <tag k="boundary" v="administrative"/>
+  <tag k="admin_level" v="2"/>
+  <tag k="name" v="Земја"/>
+  <tag k="name:en" v="Testland"/>
+  <tag k="ISO3166-1:alpha2" v="XT"/>
+ </relation>
+ <relation id="101" version="1">
+  <member type="way" ref="12" role="outer"/>
+  <tag k="boundary" v="administrative"/>
+  <tag k="admin_level" v="4"/>
+  <tag k="name" v="Запад"/>
+  <tag k="name:en" v="West"/>
+ </relation>
+ <relation id="102" version="1">
+  <member type="way" ref="999" role="outer"/>
+  <tag k="boundary" v="administrative"/>
+  <tag k="admin_level" v="4"/>
+  <tag k="name" v="Broken"/>
+ </relation>
+ <relation id="103" version="1">
+  <member type="way" ref="13" role="outer"/>
+  <member type="node" ref="1000" role="label"/>
+  <tag k="boundary" v="administrative"/>
+  <tag k="admin_level" v="8"/>
+  <tag k="name" v="Град"/>
+  <tag k="wikidata" v="Q10"/>
+ </relation>
+ <relation id="104" version="1">
+  <member type="way" ref="13" role="outer"/>
+  <member type="node" ref="1000" role="admin_centre"/>
+  <tag k="boundary" v="administrative"/>
+  <tag k="admin_level" v="7"/>
+  <tag k="name" v="Град"/>
+  <tag k="wikidata" v="Q99"/>
+ </relation>
+ <relation id="105" version="1">
+  <member type="way" ref="16" role="outer"/>
+  <tag k="type" v="multipolygon"/>
+  <tag k="leisure" v="park"/>
+  <tag k="name" v="Park"/>
+ </relation>
+</osm>
