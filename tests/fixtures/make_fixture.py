@@ -74,6 +74,11 @@ for i in range(90):
     node(3000 + i, 41.5 + i * 0.00005, 21.5, amenity='restaurant', name=f'R{i:02d}')
 for i in range(45):
     node(3100 + i, 41.51, 21.5 + i * 0.00005, amenity='restaurant', name=f'K{i:02d}', wikidata=f'Q{500 + i}')
+# The same for places of worship, which are not food: there the well known ones are kept although they are farther.
+for i in range(90):
+    node(4000 + i, 41.5 - i * 0.00005, 21.5, amenity='place_of_worship', name=f'W{i:02d}')
+for i in range(45):
+    node(4100 + i, 41.49, 21.5 + i * 0.00005, amenity='place_of_worship', name=f'F{i:02d}', wikidata=f'Q{700 + i}')
 
 
 def tag_lines(tags):

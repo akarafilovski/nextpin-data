@@ -1,4 +1,4 @@
-"""The app's data model (nextpin, branch any-city, domain/discovery) plus the five new categories."""
+"""The app's data model for places, plus the five new categories."""
 
 # The order is the order on the screen. NEW ids: history, beaches, fastfood, bakeries, worship.
 CATEGORIES = ('sights', 'museums', 'history', 'parks', 'beaches', 'family', 'coffee', 'restaurants',
@@ -32,6 +32,8 @@ RECOGNITION_ORDER = ('museums', 'family', 'restaurants', 'coffee', 'bakeries', '
 # Per category: how many places with a Wikidata entry and how many others are kept (app: mapPlaces.ts).
 KNOWN_LIMIT = 40
 OTHER_LIMIT = 80
+# Food and drink: people want what is close, so these keep the nearest KNOWN_LIMIT + OTHER_LIMIT places instead.
+NEAREST_CATEGORIES = ('coffee', 'restaurants', 'fastfood', 'bakeries', 'bars')
 
 # How far around the centre places are collected, by the kind of settlement (app: geocoding.ts).
 RADIUS_BY_KIND = {'city': 5000, 'municipality': 4000, 'town': 3000, 'village': 2000, 'hamlet': 1500}

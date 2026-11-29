@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'src'))
 
 from nextpin_data import cli, countries  # noqa: E402
+from nextpin_data.carry import carry, http_get  # noqa: E402
 from nextpin_data.geo import Area, distance  # noqa: E402
 from nextpin_data.text import clean, web_address  # noqa: E402
 from nextpin_data.validate import check_all  # noqa: E402
@@ -125,11 +126,39 @@ class Build(unittest.TestCase):
         self.assertEqual((self.places['Sand']['latitude'], self.places['Sand']['longitude']), (41.003, 21.004))
         self.assertEqual(self.places['Park']['id'], 'relation/105')
 
-    def test_limits(self):
-        selo = read(self.out / 'XT' / 'towns' / '001' / 'N1001.json')
-        self.assertEqual(len(selo['places']), 40 + 80)
-        self.assertEqual(sum(1 for p in selo['places'] if p.get('notable')), 45)
-        self.assertEqual(selo['capped'], ['restaurants'])
+    def selo(self, category):
+        document = read(self.out / 'XT' / 'towns' / '001' / 'N1001.json')
+        self.assertEqual(document['capped'], ['restaurants', 'worship'])
+        return [p for p in document['places'] if p['category'] == category]
+
+    def test_food_and_drink_keep_the_nearest(self):
+        # 90 plain restaurants up to 500 m away and 45 well known ones about 1.1 km away.
+        places = self.selo('restaurants')
+        self.assertEqual({p['name'] for p in places},
+                         {f'R{i:02d}' for i in range(90)} | {f'K{i:02d}' for i in range(30)})
+        # The order inside the file stays the app's: notable first.
+        self.assertTrue(all(p.get('notable') for p in places[:30]))
+        self.assertFalse(any(p.get('notable') for p in places[30:]))
+
+    def test_other_categories_keep_the_well_known(self):
+        # 40 well known ones have their own allowance; the other 80 are the 5 left over and 75 plain ones.
+        places = self.selo('worship')
+        self.assertEqual(len(places), 40 + 80)
+        self.assertEqual(sum(1 for p in places if p.get('notable')), 45)
+        self.assertEqual({p['name'] for p in places if not p.get('notable')}, {f'W{i:02d}' for i in range(75)})
+
+    def test_one_failing_country_does_not_stop_the_others(self):
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder, True)
+        for module, name in ((cli.countries, 'extracts_for'), (cli.download, 'load_index'), (cli.download, 'fetch')):
+            self.addCleanup(setattr, module, name, getattr(module, name))
+        cli.countries.extracts_for = lambda code, index: [code]
+        cli.download.load_index = lambda cache: {}
+        cli.download.fetch = lambda cache, index, part, refresh: (FIXTURE, {'extract': part})
+        code = cli.main(['build', 'ZZ', 'XT', '--out', str(folder / 'v1'), '--stats', str(folder / 'stats')])
+        self.assertEqual(code, 1)
+        self.assertEqual(list(read(folder / 'v1' / 'manifest.json')['countries']), ['XT'])
+        self.assertEqual(check_all(folder / 'v1'), [])
 
     def test_manifest_and_licence(self):
         manifest = read(self.out / 'manifest.json')
@@ -178,6 +207,73 @@ class Build(unittest.TestCase):
         code = cli.main(['build', 'ZZ', '--input', str(FIXTURE), '--out', str(self.out), '--stats', str(self.temp / 'stats')])
         self.assertEqual(code, 1)
         self.assertEqual(tree(self.out), before)
+
+
+class Carry(unittest.TestCase):
+    base = 'https://data.example/v1/'
+
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = Path(tempfile.mkdtemp())
+        cls.live = run_build(cls.temp)
+        cls.manifest = read(cls.live / 'manifest.json')
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.temp, ignore_errors=True)
+
+    def setUp(self):
+        self.new = Path(tempfile.mkdtemp()) / 'v1'
+        self.addCleanup(shutil.rmtree, self.new.parent, True)
+
+    def get(self, url):
+        self.assertTrue(url.startswith(self.base), url)
+        return (self.live / url[len(self.base):]).read_bytes()
+
+    def run_carry(self, previous=None, get=None):
+        return carry(self.new, ['XT'], self.base, previous, get=get or self.get)
+
+    def test_good_build_is_left_alone(self):
+        shutil.copytree(self.live, self.new)
+        self.assertEqual(self.run_carry(self.manifest, lambda url: self.fail(url)), {})
+
+    def test_missing_country_is_taken_over(self):
+        self.assertEqual(self.run_carry(self.manifest), {'XT': 'was not built'})
+        self.assertEqual(tree(self.new / 'XT'), tree(self.live / 'XT'))
+        self.assertEqual([p.name for p in self.new.iterdir()], ['XT'])
+
+    def test_damaged_build_is_replaced(self):
+        shutil.copytree(self.live, self.new)
+        (self.new / 'XT' / 'towns' / '000' / 'N1000.json').unlink()
+        self.assertEqual(list(self.run_carry()), ['XT'])
+        self.assertEqual(tree(self.new / 'XT'), tree(self.live / 'XT'))
+
+    def test_large_loss_is_replaced(self):
+        shutil.copytree(self.live, self.new)
+        previous = json.loads(json.dumps(self.manifest))
+        previous['countries']['XT']['places'] *= 3
+        self.assertIn('fell', self.run_carry(previous)['XT'])
+
+    def test_nothing_to_take_over_stops_the_publication(self):
+        def get(url):
+            raise OSError('404')
+
+        with self.assertRaises(ValueError):
+            self.run_carry(get=get)
+        self.assertEqual(list(self.new.iterdir()), [])
+
+    def test_damaged_published_files_are_refused(self):
+        def get(url):
+            body = self.get(url)
+            return body + b' ' if url.endswith('N1000.json') else body
+
+        with self.assertRaises(ValueError):
+            self.run_carry(get=get)
+        self.assertEqual(list(self.new.iterdir()), [])
+
+    def test_only_https(self):
+        with self.assertRaises(ValueError):
+            http_get('file:///etc/hostname')
 
 
 class Countries(unittest.TestCase):

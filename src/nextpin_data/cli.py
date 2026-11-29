@@ -1,4 +1,4 @@
-"""Commands: build, manifest, validate, list, plan."""
+"""Commands: build, manifest, validate, carry, list, plan."""
 import argparse
 import json
 import sys
@@ -8,6 +8,7 @@ from pathlib import Path
 
 from . import countries, download
 from .build import build_country, write_manifest
+from .carry import carry as carry_over
 from .extract import Collected, collect
 from .validate import check_all
 
@@ -42,38 +43,50 @@ def build(args):
     index = None if args.input else download.load_index(args.cache)
     plan = {code: [] if args.input else countries.extracts_for(code, index) for code in codes}
     uses = Counter(extract for extracts in plan.values() for extract in extracts)
+    failed = []
     for code in codes:
-        started = time.monotonic()
-        data, sources, timing = Collected(), [], {'downloadSeconds': 0.0, 'readSeconds': 0.0}
-        level = countries.region_level(code)
-        for part in args.input or plan[code]:
-            if args.input:
-                path, source = Path(part), {'extract': Path(part).name}
-            else:
-                before = time.monotonic()
-                path, source = download.fetch(args.cache, index, part, args.refresh)
-                timing['downloadSeconds'] += time.monotonic() - before
-            before = time.monotonic()
-            collect(path, code, level, data)
-            timing['readSeconds'] += time.monotonic() - before
-            sources.append(source)
-            if not args.input:
-                uses[part] -= 1
-                # The file is dropped once no other requested country needs it (small disks in CI).
-                if args.delete_after and uses[part] == 0:
-                    download.remove(args.cache, part)
-        before = time.monotonic()
-        stats = build_country(data, code, level, args.out, sources)
-        timing['writeSeconds'] = time.monotonic() - before
-        timing['totalSeconds'] = time.monotonic() - started
-        stats.update({key: round(value, 1) for key, value in timing.items()})
-        stats['sourceBytes'] = sum(s.get('bytes', 0) for s in sources)
-        stats['peakMemoryBytes'] = peak_memory_bytes()
-        Path(args.stats).mkdir(parents=True, exist_ok=True)
-        (Path(args.stats) / f'{code}.json').write_text(json.dumps(stats, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
-        print(json.dumps(stats, ensure_ascii=True), flush=True)
+        # One broken country must not stop the others; files it already has are left alone.
+        try:
+            build_one(args, code, index, plan, uses)
+        except Exception as error:  # noqa: BLE001 (anything, also from osmium or lack of memory)
+            failed.append(code)
+            print(f'error: {code}: {type(error).__name__}: {ascii(str(error))}', file=sys.stderr, flush=True)
     write_manifest(args.out)
-    return 0
+    if failed:
+        print(f'failed: {" ".join(failed)}', file=sys.stderr)
+    return 1 if failed else 0
+
+
+def build_one(args, code, index, plan, uses):
+    started = time.monotonic()
+    data, sources, timing = Collected(), [], {'downloadSeconds': 0.0, 'readSeconds': 0.0}
+    level = countries.region_level(code)
+    for part in args.input or plan[code]:
+        if args.input:
+            path, source = Path(part), {'extract': Path(part).name}
+        else:
+            before = time.monotonic()
+            path, source = download.fetch(args.cache, index, part, args.refresh)
+            timing['downloadSeconds'] += time.monotonic() - before
+        before = time.monotonic()
+        collect(path, code, level, data)
+        timing['readSeconds'] += time.monotonic() - before
+        sources.append(source)
+        if not args.input:
+            uses[part] -= 1
+            # The file is dropped once no other requested country needs it (small disks in CI).
+            if args.delete_after and uses[part] == 0:
+                download.remove(args.cache, part)
+    before = time.monotonic()
+    stats = build_country(data, code, level, args.out, sources)
+    timing['writeSeconds'] = time.monotonic() - before
+    timing['totalSeconds'] = time.monotonic() - started
+    stats.update({key: round(value, 1) for key, value in timing.items()})
+    stats['sourceBytes'] = sum(s.get('bytes', 0) for s in sources)
+    stats['peakMemoryBytes'] = peak_memory_bytes()
+    Path(args.stats).mkdir(parents=True, exist_ok=True)
+    (Path(args.stats) / f'{code}.json').write_text(json.dumps(stats, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    print(json.dumps(stats, ensure_ascii=True), flush=True)
 
 
 def manifest(args):
@@ -90,6 +103,21 @@ def validate(args):
         print(ascii(problem))
     print(f'{len(problems)} problem(s)')
     return 1 if problems else 0
+
+
+def carry(args):
+    previous = None
+    if args.previous and Path(args.previous).is_file():
+        previous = json.loads(Path(args.previous).read_text(encoding='utf-8'))
+    codes = [countries.check_code(c) for c in args.countries] or countries.config()['published']
+    kept = carry_over(args.out, codes, args.base, previous, args.max_drop)
+    for code, reason in kept.items():
+        # "::warning::" makes GitHub show the line on the page of the run.
+        print(f'::warning::{code} keeps its old files: {ascii(reason)}')
+    if args.kept:
+        Path(args.kept).write_text(' '.join(kept), encoding='utf-8')
+    print(f'{len(codes) - len(kept)} new, {len(kept)} kept from the published site')
+    return 0
 
 
 def list_countries(args):
@@ -147,6 +175,12 @@ def main(argv):
     sub.add_argument('countries', nargs='*', metavar='CC')
     sub.add_argument('--previous', help='manifest.json of the last publication, to catch large losses')
     sub.add_argument('--max-drop', type=float, default=0.3)
+    sub = command('carry', carry, 'take over the published files of countries whose new build is unusable')
+    sub.add_argument('countries', nargs='*', metavar='CC', help='default: the published list')
+    sub.add_argument('--base', required=True, help='address of the published v1 folder (https)')
+    sub.add_argument('--previous', help='manifest.json of the last publication')
+    sub.add_argument('--max-drop', type=float, default=0.3)
+    sub.add_argument('--kept', help='write the codes which kept their old files to this file')
     command('list', list_countries, 'country codes and the extracts that hold them')
     sub = command('plan', plan, 'split countries into batches for CI (prints JSON)')
     sub.add_argument('countries', nargs='*', metavar='CC')

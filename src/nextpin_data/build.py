@@ -6,7 +6,8 @@ import shutil
 from pathlib import Path
 
 from . import FORMAT
-from .categories import CATEGORIES, KIND_RANK, KNOWN_LIMIT, OTHER_LIMIT, RADIUS_BY_KIND, recognise
+from .categories import (CATEGORIES, KIND_RANK, KNOWN_LIMIT, NEAREST_CATEGORIES, OTHER_LIMIT, RADIUS_BY_KIND,
+                         recognise)
 from .extract import is_national
 from .geo import Area, Grid, distance
 from .text import clean, flatten, web_address
@@ -175,7 +176,7 @@ def place_grid(data):
 
 
 def places_around(town, grid):
-    """The places of one town, chosen and ordered like the app does, and the categories that were cut."""
+    """The places of one town, ordered like the app orders them, and the categories that were cut."""
     radius = RADIUS_BY_KIND[town['kind']]
     found = {}
     for lat, lon, order, record, known in grid.near(town['lat'], town['lon'], radius):
@@ -186,13 +187,17 @@ def places_around(town, grid):
     chosen, capped = [], []
     for category in CATEGORIES:
         candidates = sorted(found.get(category, ()), key=lambda c: c[0])
-        # Well known places have their own allowance, so a long list can never push them out.
-        known = [c for c in candidates if c[3]][:KNOWN_LIMIT]
-        taken = {c[2]['id'] for c in known}
-        others = [c for c in candidates if c[2]['id'] not in taken][:OTHER_LIMIT]
-        if len(known) + len(others) < len(candidates):
+        if category in NEAREST_CATEGORIES:
+            # The rank is (not notable, -details, exact distance, order): here only the distance decides who stays.
+            kept = sorted(candidates, key=lambda c: c[0][2:])[:KNOWN_LIMIT + OTHER_LIMIT]
+        else:
+            # Well known places have their own allowance, so a long list can never push them out.
+            known = [c for c in candidates if c[3]][:KNOWN_LIMIT]
+            taken = {c[2]['id'] for c in known}
+            kept = known + [c for c in candidates if c[2]['id'] not in taken][:OTHER_LIMIT]
+        if len(kept) < len(candidates):
             capped.append(category)
-        chosen.extend(known + others)
+        chosen.extend(kept)
     chosen.sort(key=lambda c: c[0])
     places = []
     for _, away, record, _ in chosen:

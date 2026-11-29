@@ -718,6 +718,591 @@
   <tag k="name" v="K44"/>
   <tag k="wikidata" v="Q544"/>
  </node>
+ <node id="4000" version="1" lat="41.5000000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W00"/>
+ </node>
+ <node id="4001" version="1" lat="41.4999500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W01"/>
+ </node>
+ <node id="4002" version="1" lat="41.4999000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W02"/>
+ </node>
+ <node id="4003" version="1" lat="41.4998500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W03"/>
+ </node>
+ <node id="4004" version="1" lat="41.4998000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W04"/>
+ </node>
+ <node id="4005" version="1" lat="41.4997500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W05"/>
+ </node>
+ <node id="4006" version="1" lat="41.4997000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W06"/>
+ </node>
+ <node id="4007" version="1" lat="41.4996500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W07"/>
+ </node>
+ <node id="4008" version="1" lat="41.4996000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W08"/>
+ </node>
+ <node id="4009" version="1" lat="41.4995500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W09"/>
+ </node>
+ <node id="4010" version="1" lat="41.4995000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W10"/>
+ </node>
+ <node id="4011" version="1" lat="41.4994500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W11"/>
+ </node>
+ <node id="4012" version="1" lat="41.4994000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W12"/>
+ </node>
+ <node id="4013" version="1" lat="41.4993500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W13"/>
+ </node>
+ <node id="4014" version="1" lat="41.4993000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W14"/>
+ </node>
+ <node id="4015" version="1" lat="41.4992500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W15"/>
+ </node>
+ <node id="4016" version="1" lat="41.4992000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W16"/>
+ </node>
+ <node id="4017" version="1" lat="41.4991500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W17"/>
+ </node>
+ <node id="4018" version="1" lat="41.4991000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W18"/>
+ </node>
+ <node id="4019" version="1" lat="41.4990500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W19"/>
+ </node>
+ <node id="4020" version="1" lat="41.4990000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W20"/>
+ </node>
+ <node id="4021" version="1" lat="41.4989500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W21"/>
+ </node>
+ <node id="4022" version="1" lat="41.4989000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W22"/>
+ </node>
+ <node id="4023" version="1" lat="41.4988500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W23"/>
+ </node>
+ <node id="4024" version="1" lat="41.4988000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W24"/>
+ </node>
+ <node id="4025" version="1" lat="41.4987500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W25"/>
+ </node>
+ <node id="4026" version="1" lat="41.4987000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W26"/>
+ </node>
+ <node id="4027" version="1" lat="41.4986500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W27"/>
+ </node>
+ <node id="4028" version="1" lat="41.4986000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W28"/>
+ </node>
+ <node id="4029" version="1" lat="41.4985500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W29"/>
+ </node>
+ <node id="4030" version="1" lat="41.4985000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W30"/>
+ </node>
+ <node id="4031" version="1" lat="41.4984500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W31"/>
+ </node>
+ <node id="4032" version="1" lat="41.4984000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W32"/>
+ </node>
+ <node id="4033" version="1" lat="41.4983500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W33"/>
+ </node>
+ <node id="4034" version="1" lat="41.4983000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W34"/>
+ </node>
+ <node id="4035" version="1" lat="41.4982500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W35"/>
+ </node>
+ <node id="4036" version="1" lat="41.4982000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W36"/>
+ </node>
+ <node id="4037" version="1" lat="41.4981500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W37"/>
+ </node>
+ <node id="4038" version="1" lat="41.4981000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W38"/>
+ </node>
+ <node id="4039" version="1" lat="41.4980500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W39"/>
+ </node>
+ <node id="4040" version="1" lat="41.4980000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W40"/>
+ </node>
+ <node id="4041" version="1" lat="41.4979500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W41"/>
+ </node>
+ <node id="4042" version="1" lat="41.4979000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W42"/>
+ </node>
+ <node id="4043" version="1" lat="41.4978500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W43"/>
+ </node>
+ <node id="4044" version="1" lat="41.4978000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W44"/>
+ </node>
+ <node id="4045" version="1" lat="41.4977500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W45"/>
+ </node>
+ <node id="4046" version="1" lat="41.4977000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W46"/>
+ </node>
+ <node id="4047" version="1" lat="41.4976500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W47"/>
+ </node>
+ <node id="4048" version="1" lat="41.4976000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W48"/>
+ </node>
+ <node id="4049" version="1" lat="41.4975500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W49"/>
+ </node>
+ <node id="4050" version="1" lat="41.4975000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W50"/>
+ </node>
+ <node id="4051" version="1" lat="41.4974500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W51"/>
+ </node>
+ <node id="4052" version="1" lat="41.4974000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W52"/>
+ </node>
+ <node id="4053" version="1" lat="41.4973500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W53"/>
+ </node>
+ <node id="4054" version="1" lat="41.4973000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W54"/>
+ </node>
+ <node id="4055" version="1" lat="41.4972500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W55"/>
+ </node>
+ <node id="4056" version="1" lat="41.4972000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W56"/>
+ </node>
+ <node id="4057" version="1" lat="41.4971500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W57"/>
+ </node>
+ <node id="4058" version="1" lat="41.4971000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W58"/>
+ </node>
+ <node id="4059" version="1" lat="41.4970500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W59"/>
+ </node>
+ <node id="4060" version="1" lat="41.4970000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W60"/>
+ </node>
+ <node id="4061" version="1" lat="41.4969500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W61"/>
+ </node>
+ <node id="4062" version="1" lat="41.4969000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W62"/>
+ </node>
+ <node id="4063" version="1" lat="41.4968500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W63"/>
+ </node>
+ <node id="4064" version="1" lat="41.4968000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W64"/>
+ </node>
+ <node id="4065" version="1" lat="41.4967500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W65"/>
+ </node>
+ <node id="4066" version="1" lat="41.4967000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W66"/>
+ </node>
+ <node id="4067" version="1" lat="41.4966500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W67"/>
+ </node>
+ <node id="4068" version="1" lat="41.4966000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W68"/>
+ </node>
+ <node id="4069" version="1" lat="41.4965500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W69"/>
+ </node>
+ <node id="4070" version="1" lat="41.4965000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W70"/>
+ </node>
+ <node id="4071" version="1" lat="41.4964500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W71"/>
+ </node>
+ <node id="4072" version="1" lat="41.4964000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W72"/>
+ </node>
+ <node id="4073" version="1" lat="41.4963500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W73"/>
+ </node>
+ <node id="4074" version="1" lat="41.4963000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W74"/>
+ </node>
+ <node id="4075" version="1" lat="41.4962500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W75"/>
+ </node>
+ <node id="4076" version="1" lat="41.4962000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W76"/>
+ </node>
+ <node id="4077" version="1" lat="41.4961500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W77"/>
+ </node>
+ <node id="4078" version="1" lat="41.4961000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W78"/>
+ </node>
+ <node id="4079" version="1" lat="41.4960500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W79"/>
+ </node>
+ <node id="4080" version="1" lat="41.4960000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W80"/>
+ </node>
+ <node id="4081" version="1" lat="41.4959500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W81"/>
+ </node>
+ <node id="4082" version="1" lat="41.4959000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W82"/>
+ </node>
+ <node id="4083" version="1" lat="41.4958500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W83"/>
+ </node>
+ <node id="4084" version="1" lat="41.4958000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W84"/>
+ </node>
+ <node id="4085" version="1" lat="41.4957500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W85"/>
+ </node>
+ <node id="4086" version="1" lat="41.4957000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W86"/>
+ </node>
+ <node id="4087" version="1" lat="41.4956500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W87"/>
+ </node>
+ <node id="4088" version="1" lat="41.4956000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W88"/>
+ </node>
+ <node id="4089" version="1" lat="41.4955500" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="W89"/>
+ </node>
+ <node id="4100" version="1" lat="41.4900000" lon="21.5000000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F00"/>
+  <tag k="wikidata" v="Q700"/>
+ </node>
+ <node id="4101" version="1" lat="41.4900000" lon="21.5000500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F01"/>
+  <tag k="wikidata" v="Q701"/>
+ </node>
+ <node id="4102" version="1" lat="41.4900000" lon="21.5001000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F02"/>
+  <tag k="wikidata" v="Q702"/>
+ </node>
+ <node id="4103" version="1" lat="41.4900000" lon="21.5001500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F03"/>
+  <tag k="wikidata" v="Q703"/>
+ </node>
+ <node id="4104" version="1" lat="41.4900000" lon="21.5002000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F04"/>
+  <tag k="wikidata" v="Q704"/>
+ </node>
+ <node id="4105" version="1" lat="41.4900000" lon="21.5002500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F05"/>
+  <tag k="wikidata" v="Q705"/>
+ </node>
+ <node id="4106" version="1" lat="41.4900000" lon="21.5003000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F06"/>
+  <tag k="wikidata" v="Q706"/>
+ </node>
+ <node id="4107" version="1" lat="41.4900000" lon="21.5003500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F07"/>
+  <tag k="wikidata" v="Q707"/>
+ </node>
+ <node id="4108" version="1" lat="41.4900000" lon="21.5004000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F08"/>
+  <tag k="wikidata" v="Q708"/>
+ </node>
+ <node id="4109" version="1" lat="41.4900000" lon="21.5004500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F09"/>
+  <tag k="wikidata" v="Q709"/>
+ </node>
+ <node id="4110" version="1" lat="41.4900000" lon="21.5005000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F10"/>
+  <tag k="wikidata" v="Q710"/>
+ </node>
+ <node id="4111" version="1" lat="41.4900000" lon="21.5005500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F11"/>
+  <tag k="wikidata" v="Q711"/>
+ </node>
+ <node id="4112" version="1" lat="41.4900000" lon="21.5006000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F12"/>
+  <tag k="wikidata" v="Q712"/>
+ </node>
+ <node id="4113" version="1" lat="41.4900000" lon="21.5006500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F13"/>
+  <tag k="wikidata" v="Q713"/>
+ </node>
+ <node id="4114" version="1" lat="41.4900000" lon="21.5007000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F14"/>
+  <tag k="wikidata" v="Q714"/>
+ </node>
+ <node id="4115" version="1" lat="41.4900000" lon="21.5007500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F15"/>
+  <tag k="wikidata" v="Q715"/>
+ </node>
+ <node id="4116" version="1" lat="41.4900000" lon="21.5008000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F16"/>
+  <tag k="wikidata" v="Q716"/>
+ </node>
+ <node id="4117" version="1" lat="41.4900000" lon="21.5008500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F17"/>
+  <tag k="wikidata" v="Q717"/>
+ </node>
+ <node id="4118" version="1" lat="41.4900000" lon="21.5009000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F18"/>
+  <tag k="wikidata" v="Q718"/>
+ </node>
+ <node id="4119" version="1" lat="41.4900000" lon="21.5009500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F19"/>
+  <tag k="wikidata" v="Q719"/>
+ </node>
+ <node id="4120" version="1" lat="41.4900000" lon="21.5010000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F20"/>
+  <tag k="wikidata" v="Q720"/>
+ </node>
+ <node id="4121" version="1" lat="41.4900000" lon="21.5010500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F21"/>
+  <tag k="wikidata" v="Q721"/>
+ </node>
+ <node id="4122" version="1" lat="41.4900000" lon="21.5011000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F22"/>
+  <tag k="wikidata" v="Q722"/>
+ </node>
+ <node id="4123" version="1" lat="41.4900000" lon="21.5011500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F23"/>
+  <tag k="wikidata" v="Q723"/>
+ </node>
+ <node id="4124" version="1" lat="41.4900000" lon="21.5012000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F24"/>
+  <tag k="wikidata" v="Q724"/>
+ </node>
+ <node id="4125" version="1" lat="41.4900000" lon="21.5012500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F25"/>
+  <tag k="wikidata" v="Q725"/>
+ </node>
+ <node id="4126" version="1" lat="41.4900000" lon="21.5013000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F26"/>
+  <tag k="wikidata" v="Q726"/>
+ </node>
+ <node id="4127" version="1" lat="41.4900000" lon="21.5013500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F27"/>
+  <tag k="wikidata" v="Q727"/>
+ </node>
+ <node id="4128" version="1" lat="41.4900000" lon="21.5014000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F28"/>
+  <tag k="wikidata" v="Q728"/>
+ </node>
+ <node id="4129" version="1" lat="41.4900000" lon="21.5014500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F29"/>
+  <tag k="wikidata" v="Q729"/>
+ </node>
+ <node id="4130" version="1" lat="41.4900000" lon="21.5015000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F30"/>
+  <tag k="wikidata" v="Q730"/>
+ </node>
+ <node id="4131" version="1" lat="41.4900000" lon="21.5015500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F31"/>
+  <tag k="wikidata" v="Q731"/>
+ </node>
+ <node id="4132" version="1" lat="41.4900000" lon="21.5016000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F32"/>
+  <tag k="wikidata" v="Q732"/>
+ </node>
+ <node id="4133" version="1" lat="41.4900000" lon="21.5016500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F33"/>
+  <tag k="wikidata" v="Q733"/>
+ </node>
+ <node id="4134" version="1" lat="41.4900000" lon="21.5017000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F34"/>
+  <tag k="wikidata" v="Q734"/>
+ </node>
+ <node id="4135" version="1" lat="41.4900000" lon="21.5017500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F35"/>
+  <tag k="wikidata" v="Q735"/>
+ </node>
+ <node id="4136" version="1" lat="41.4900000" lon="21.5018000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F36"/>
+  <tag k="wikidata" v="Q736"/>
+ </node>
+ <node id="4137" version="1" lat="41.4900000" lon="21.5018500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F37"/>
+  <tag k="wikidata" v="Q737"/>
+ </node>
+ <node id="4138" version="1" lat="41.4900000" lon="21.5019000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F38"/>
+  <tag k="wikidata" v="Q738"/>
+ </node>
+ <node id="4139" version="1" lat="41.4900000" lon="21.5019500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F39"/>
+  <tag k="wikidata" v="Q739"/>
+ </node>
+ <node id="4140" version="1" lat="41.4900000" lon="21.5020000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F40"/>
+  <tag k="wikidata" v="Q740"/>
+ </node>
+ <node id="4141" version="1" lat="41.4900000" lon="21.5020500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F41"/>
+  <tag k="wikidata" v="Q741"/>
+ </node>
+ <node id="4142" version="1" lat="41.4900000" lon="21.5021000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F42"/>
+  <tag k="wikidata" v="Q742"/>
+ </node>
+ <node id="4143" version="1" lat="41.4900000" lon="21.5021500">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F43"/>
+  <tag k="wikidata" v="Q743"/>
+ </node>
+ <node id="4144" version="1" lat="41.4900000" lon="21.5022000">
+  <tag k="amenity" v="place_of_worship"/>
+  <tag k="name" v="F44"/>
+  <tag k="wikidata" v="Q744"/>
+ </node>
  <way id="10" version="1">
   <nd ref="1"/>
   <nd ref="2"/>
