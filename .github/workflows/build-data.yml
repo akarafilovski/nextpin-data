@@ -1,0 +1,125 @@
+# Weekly build of the town data. WRITTEN BUT NEVER RUN: there is no GitHub repository yet.
+name: Build town data
+
+on:
+  schedule:
+    - cron: '23 3 * * 1'      # Mondays 03:23 UTC (GitHub may start it later)
+  workflow_dispatch:
+    inputs:
+      countries:
+        description: 'Test build: country codes separated by spaces. Empty = the published list, and publish.'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: town-data
+  cancel-in-progress: false
+
+env:
+  # Never put an input straight into a script: it is passed as a variable and checked by run.py.
+  COUNTRIES: ${{ github.event.inputs.countries }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      batches: ${{ steps.plan.outputs.batches }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -I tests/test_pipeline.py
+      - id: plan
+        run: |
+          set -f
+          batches=$(python -I run.py plan --batches 3 $COUNTRIES)
+          echo "batches=$batches" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2          # go easy on the download server
+      matrix:
+        batch: ${{ fromJSON(needs.plan.outputs.batches) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Build
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          df -h .
+          set -f
+          python -I run.py build $BATCH --delete-after
+      - name: Check
+        run: python -I run.py validate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: data-${{ strategy.job-index }}
+          path: public/v1
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    # Only complete runs are published: if one batch fails, the data online stays as it was.
+    needs: build
+    if: github.event.inputs.countries == '' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: data-*
+          merge-multiple: true
+          path: public/v1
+      - name: Manifest and checks
+        run: |
+          python -I run.py manifest
+          python -I run.py validate --previous state/manifest.json
+      - name: Fits GitHub Pages
+        run: |
+          bytes=$(du -sb public | cut -f1)
+          echo "published size: $bytes bytes"
+          # GitHub Pages: a published site may be no larger than 1 GB.
+          test "$bytes" -lt 950000000
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Record what was published
+        # This weekly commit also keeps the schedule alive (GitHub stops it after 60 days without activity).
+        run: |
+          mkdir -p state
+          cp public/v1/manifest.json state/manifest.json
+          git config user.name "nextpin-data bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/manifest.json
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "Published data $(date -u +%F)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

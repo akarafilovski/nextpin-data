@@ -25,11 +25,12 @@ def square(first, way_id, south, west, north, east, **tags):
     return corners
 
 
-# The country: a square made of two ways, so the boundary has to be put together.
+# The country: a square made of two ways, so the boundary has to be put together. Way 998 is a far-off part
+# which this file does not have.
 a, b, c, d = (node(1, 40.0, 20.0), node(2, 40.0, 22.0), node(3, 42.0, 22.0), node(4, 42.0, 20.0))
 way(10, [a, b, c])
 way(11, [c, d, a])
-relation(100, [('way', 10, 'outer'), ('way', 11, 'outer')], boundary='administrative', admin_level='2',
+relation(100, [('way', 10, 'outer'), ('way', 11, 'outer'), ('way', 998, 'outer')], boundary='administrative', admin_level='2',
          name='Земја', **{'name:en': 'Testland', 'ISO3166-1:alpha2': 'XT'})
 # A region covering the west half.
 square(20, 12, 40.0, 20.0, 42.0, 21.2)

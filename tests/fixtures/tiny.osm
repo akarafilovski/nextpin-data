@@ -770,6 +770,7 @@
  <relation id="100" version="1">
   <member type="way" ref="10" role="outer"/>
   <member type="way" ref="11" role="outer"/>
+  <member type="way" ref="998" role="outer"/>
   <tag k="boundary" v="administrative"/>
   <tag k="admin_level" v="2"/>
   <tag k="name" v="Земја"/>

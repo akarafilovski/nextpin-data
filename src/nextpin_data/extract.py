@@ -28,11 +28,17 @@ def _wanted(tags):
     return recognise(tags) is not None, tags.get('place') in RADIUS_BY_KIND
 
 
+def is_national(tags, country):
+    """The boundary of the country itself. Territories with their own code are often mapped at level 3 or 4."""
+    return (tags.get('admin_level') in ('2', '3', '4')
+            and country in (tags.get('ISO3166-1:alpha2'), tags.get('ISO3166-1')))
+
+
 def _boundary_with_lines(tags, country, region_level):
     """True for the boundaries whose shape is needed: the country itself and its regions."""
     level = tags.get('admin_level')
-    if level == '2':
-        return country in (tags.get('ISO3166-1:alpha2'), tags.get('ISO3166-1'))
+    if is_national(tags, country):
+        return True
     return level == str(region_level)
 
 

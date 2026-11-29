@@ -7,6 +7,7 @@ from pathlib import Path
 
 from . import FORMAT
 from .categories import CATEGORIES, KIND_RANK, KNOWN_LIMIT, OTHER_LIMIT, RADIUS_BY_KIND, recognise
+from .extract import is_national
 from .geo import Area, Grid, distance
 from .text import clean, flatten, web_address
 
@@ -52,17 +53,21 @@ def centre(data, kind, ident):
 
 
 def area_of(data, members):
-    lines = []
+    """The area inside a boundary, and how many of its ways the extract does not have.
+
+    A whole separate ring may be missing (an overseas part that is in another file): what remains still closes and
+    is correct. A ring with only some ways missing does not close, and Area refuses it.
+    """
+    lines, missing = [], 0
     for kind, ref, role in members:
         if kind != 'w' or role not in ('outer', 'inner', ''):
             continue
         refs = data.ways.get(ref)
-        if refs is None:
-            raise ValueError(f'boundary way {ref} is missing')
-        if any(node not in data.nodes for node in refs):
-            raise ValueError(f'a node of boundary way {ref} is missing')
+        if refs is None or any(node not in data.nodes for node in refs):
+            missing += 1
+            continue
         lines.append([(node, *data.nodes[node]) for node in refs])
-    return Area(lines)
+    return Area(lines), missing
 
 
 def english(tags, maximum=90):
@@ -236,20 +241,19 @@ def index_entry(town, region, count):
 
 def build_country(data, code, region_level, out_root, sources):
     """Writes out_root/<code>/ and returns the statistics. The old folder is replaced only when all went well."""
-    national = [value for _, value in sorted(data.boundaries.items())
-                if value[0].get('admin_level') == '2'
-                and code in (value[0].get('ISO3166-1:alpha2'), value[0].get('ISO3166-1'))]
+    national = sorted((value[0]['admin_level'], ident, value) for ident, value in data.boundaries.items()
+                      if is_national(value[0], code))
     if not national:
-        raise ValueError(f'no admin_level=2 boundary with code {code} in the extract')
-    country_tags, country_members = national[0]
-    country_area = area_of(data, country_members)
+        raise ValueError(f'no country boundary with code {code} in the extract')
+    country_tags, country_members = national[0][2]
+    country_area, boundary_missing = area_of(data, country_members)
     country_name = english(country_tags)
 
     regions, regions_skipped = [], 0
     for _, (tags, members) in sorted(data.boundaries.items()):
         if tags.get('admin_level') == str(region_level):
             try:
-                regions.append((english(tags), area_of(data, members)))
+                regions.append((english(tags), area_of(data, members)[0]))
             except ValueError:
                 regions_skipped += 1  # usually a neighbour's region, cut off by the extract
 
@@ -306,6 +310,7 @@ def build_country(data, code, region_level, out_root, sources):
     with_hours = sum(hours_by_category.values())
     stats = {
         'country': code, 'countryName': country_name, 'dataDate': data_date,
+        'countryBoundaryWaysMissing': boundary_missing,
         'towns': len(entries),
         'townsByKind': {kind: sum(1 for e in entries if e['kind'] == kind) for kind in KIND_RANK},
         'townsWithRegion': sum(1 for e in entries if 'region' in e),

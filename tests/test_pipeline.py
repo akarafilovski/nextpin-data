@@ -185,13 +185,15 @@ class Countries(unittest.TestCase):
         'macedonia': {'parent': 'europe', 'iso3166-1:alpha2': ['MK']},
         'gcc-states': {'parent': 'asia', 'iso3166-1:alpha2': ['QA', 'AE']},
         'us': {'parent': 'north-america', 'iso3166-1:alpha2': ['US']},
-        'us/b': {'parent': 'us'}, 'us/a': {'parent': 'us'},
+        'us/b': {'parent': 'us'}, 'us/a': {'parent': 'us'}, 'us-west': {'parent': 'us'},
+        'us/pr': {'parent': 'us', 'iso3166-1:alpha2': ['PR']},
     }
 
     def test_extracts(self):
         self.assertEqual(countries.extracts_for('MK', self.index), ['macedonia'])
         self.assertEqual(countries.extracts_for('AE', self.index), ['gcc-states'])
         self.assertEqual(countries.extracts_for('US', self.index), ['us/a', 'us/b'])
+        self.assertEqual(countries.extracts_for('PR', self.index), ['us/pr'])
         with self.assertRaises(ValueError):
             countries.extracts_for('QQ', self.index)
 

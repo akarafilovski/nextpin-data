@@ -27,7 +27,12 @@ def extracts_for(code, index):
     if 'extracts' in rule:
         return rule['extracts']
     if 'childrenOf' in rule:
-        parts = sorted(ident for ident, props in index.items() if props.get('parent') == rule['childrenOf'])
+        parent = rule['childrenOf']
+        # Only the true parts ("us/ohio"), not the larger regions listed beside them, and not territories
+        # which have a country code of their own.
+        parts = sorted(ident for ident, props in index.items()
+                       if props.get('parent') == parent and ident.startswith(parent + '/')
+                       and code in props.get('iso3166-1:alpha2', (code,)))
         if not parts:
             raise ValueError(f'no extracts below {rule["childrenOf"]}')
         return parts
@@ -40,4 +45,4 @@ def extracts_for(code, index):
 
 def all_codes(index):
     codes = {c for props in index.values() for c in props.get('iso3166-1:alpha2', ())}
-    return sorted(codes | set(config()['countries']))
+    return sorted((codes | set(config()['countries'])) - set(config()['skip']))
