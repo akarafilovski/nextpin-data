@@ -3,6 +3,7 @@ import hashlib
 import json
 import shutil
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -12,6 +13,8 @@ INDEX_URL = f'https://{HOST}/index-v1-nogeom.json'
 AGENT = 'NextPin-data-pipeline/0.1'
 INDEX_MAX_AGE = 7 * 24 * 3600
 SPARE_BYTES = 1_000_000_000
+# The server is sometimes unreachable from build machines for a short while: wait and ask again.
+RETRY_WAITS = (20, 60, 180)
 
 
 def _trusted(url):
@@ -22,11 +25,28 @@ def _open(url, method='GET'):
     if not _trusted(url):
         raise ValueError(f'refusing to download from {url}')
     request = urllib.request.Request(url, headers={'User-Agent': AGENT}, method=method)
-    response = urllib.request.urlopen(request, timeout=120)
+    response = _retry(lambda: urllib.request.urlopen(request, timeout=120), url)
     if not _trusted(response.geturl()):
         response.close()
         raise ValueError(f'redirected away from {HOST}')
     return response
+
+
+def _retry(ask, url, waits=RETRY_WAITS, sleep=time.sleep):
+    """Asks again after a network failure, 429 or a server error. Other answers (404) fail at once."""
+    for wait in (*waits, None):
+        try:
+            return ask()
+        except urllib.error.HTTPError as error:
+            if wait is None or (error.code != 429 and error.code < 500):
+                raise
+            reason = f'HTTP {error.code}'
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            if wait is None:
+                raise
+            reason = str(getattr(error, 'reason', error))
+        print(f'{url}: {reason}; trying again in {wait} s', flush=True)
+        sleep(wait)
 
 
 def load_index(cache):

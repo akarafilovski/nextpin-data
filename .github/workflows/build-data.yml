@@ -50,7 +50,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 2          # go easy on the download server
+      max-parallel: 1          # go easy on the download server
       matrix:
         batch: ${{ fromJSON(needs.plan.outputs.batches) }}
     steps:
