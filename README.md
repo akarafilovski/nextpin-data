@@ -1,11 +1,19 @@
 # nextpin-data
 
 Town data for NextPin, built in advance from OpenStreetMap extracts and served as static files: a town search
-index per country and one file per town with its places. This folder is local only; no GitHub repository has been
-created and the workflow has never run.
+index per country and one file per town with its places. A weekly GitHub Actions run publishes it with GitHub Pages
+at `https://<owner>.github.io/nextpin-data/v1/` (start with `v1/manifest.json`). Published countries: North
+Macedonia (MK), Albania (AL) and Greece (GR).
 
-Data: (c) OpenStreetMap contributors, [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/)
-(`licences/LICENSE.txt`, `licences/ATTRIBUTION.txt`, both copied into every build).
+## Licences
+
+- **Data** (everything published under `v1/`): (c) OpenStreetMap contributors,
+  [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), individual contents under the
+  [Database Contents License 1.0](https://opendatacommons.org/licenses/dbcl/1-0/). See `licences/LICENSE.txt` and
+  `licences/ATTRIBUTION.txt`; both are copied into every build.
+- **Code** (the programs in this repository): **the licence is not decided yet.** Until a code licence is added, no
+  permission to use, copy, change or redistribute the code is granted beyond what the law and GitHub's terms of
+  service already allow. The data licence above does not cover the code.
 
 ## Commands
 
@@ -18,6 +26,7 @@ python -m venv .venv
 .venv/Scripts/python -I run.py build MK --refresh  # take a newer extract if there is one
 .venv/Scripts/python -I run.py validate            # check everything in public/v1
 .venv/Scripts/python -I run.py list                # country codes and their extracts
+.venv/Scripts/python -I run.py carry --base https://<owner>.github.io/nextpin-data/v1/ --previous state/manifest.json
 .venv/Scripts/python -I run.py plan --all --batches 20
 .venv/Scripts/python -I tests/test_pipeline.py     # tests on a small invented map
 ```
@@ -141,11 +150,20 @@ A place with two matching tags goes to the first of: museums, family, restaurant
 bars, culture, shopping, beaches, parks, history, worship, sights.
 
 As in the app: only places with a `name`; radius by kind (city 5000 m, municipality 4000, town 3000, village 2000,
-hamlet 1500); per category at most 40 places with a Wikidata tag plus 80 others.
+hamlet 1500); at most 120 places per category. Which ones stay when there are more:
+
+- **Food and drink** (`coffee`, `restaurants`, `fastfood`, `bakeries`, `bars`): the **120 nearest** to the town
+  point, whether well known or not.
+- **All other categories**: up to 40 places with a Wikidata tag plus 80 others, so well known places are never pushed
+  out by a long list.
+
+This only decides which places are kept. Inside the file every category is still ordered as described above.
 
 Differences from the live app, on purpose or unavoidable:
 
-- The live app takes the 80 "others" in the server's order; here they are the best 80 by the app's own ordering.
+- For food and drink the live app also lets well known places go first; here the nearest stay.
+- In the other categories the live app takes the 80 "others" in the server's order; here they are the best 80 by the
+  app's own ordering.
 - Opening hours over 120 characters are left out instead of cut.
 - Places just across a national border may be missing: only the country's extract is read.
 - Settlements are `place=city, town, municipality, village, hamlet` with a name, inside the country boundary.
@@ -153,10 +171,24 @@ Differences from the live app, on purpose or unavoidable:
 
 ## Weekly publishing (`.github/workflows/build-data.yml`)
 
-Written, never run. Plan, build in batches, merge, validate, refuse if a published country is missing or lost more
-than 30% of its towns or places, refuse above 950 MB, deploy to GitHub Pages, commit `state/manifest.json`.
-One failed batch means nothing is published and the old data stays online. To remove a country on purpose, take it
-out of `countries.json` and of `state/manifest.json`.
+Mondays 03:23 UTC, or by hand (*Actions*, *Build town data*, *Run workflow*). A run started by hand with country
+codes is a test build and publishes nothing. Publishing happens only from `main`.
+
+| Job | Does | Token may |
+|---|---|---|
+| `plan` | tests, splits the countries into batches | read |
+| `build` | downloads, builds and checks each batch; a failing country does not stop the others | read |
+| `assemble` | merges, takes over old files (`carry`), writes the manifest, checks everything, refuses above 950 MB | read |
+| `deploy` | publishes to GitHub Pages | write Pages, request an identity token |
+| `record` | commits `state/manifest.json`; fails the run if a country was not renewed | write repository contents |
+
+**A country which fails keeps its old files.** This applies when it was not built, does not pass the checks, or lost
+more than 30% of its towns or places since the last publication. Its files are copied from the published site and
+checked against their checksum. The others are published normally, and the run is marked as failed so that it is
+noticed. If there are no old files to take over (for example on the very first run), nothing is published.
+
+To accept a real large loss, or to remove a country, take it out of `state/manifest.json` (to remove it, also out of
+`countries.json`). To start again after a failed `assemble`, `deploy` or `record` job, start a new run.
 
 GitHub limits that apply (read 2026-11-29): a Pages site is at most 1 GB, soft 100 GB a month, deployment timeout
 10 minutes, and Pages is "not intended for or allowed to be used as a free web hosting service to run your online
@@ -173,11 +205,11 @@ So Pages can hold a first set of countries, **not all countries**.
 | Peak memory | 1.81 GB | 1.73 GB | 2.07 GB |
 | Settlements in index | 1,893 | 4,426 | 12,554 |
 | Town files | 1,055 | 2,225 | 9,400 |
-| Unique places | 3,553 | 7,399 | 49,906 |
-| With opening hours | 11.7% | 11.9% | 8.0% |
-| Town files, bytes (gzip) | 1.15 MB (0.53) | 3.06 MB (1.16) | 18.90 MB (6.99) |
+| Unique places | 3,643 | 7,750 | 50,804 |
+| With opening hours | 10.5% | 10.3% | 7.1% |
+| Town files, bytes (gzip) | 1.16 MB (0.53) | 3.11 MB (1.17) | 19.01 MB (7.01) |
 | Index, bytes (gzip) | 398 KB (76) | 693 KB (124) | 2.47 MB (506) |
-| Median / largest town file | 0.6 / 117 KB | 0.5 / 111 KB | 0.9 / 217 KB |
+| Median / largest town file | 0.6 / 126 KB | 0.5 / 130 KB | 0.9 / 223 KB |
 
 Build times of the same files varied between runs on this PC (for example Macedonia 7 to 11 s).
 
@@ -185,7 +217,7 @@ Build times of the same files varied between runs on this PC (for example Macedo
 
 - Download: 240-odd extracts, about 79 GB each week (sizes in `state/extract-sizes.json`).
 - Output: roughly 1.5 to 2.7 million town files, 5 to 12 GB (2 to 4 GB gzipped), from two rough methods:
-  6.2% of the download size as measured here, and about 4.1 million settlement objects in
+  6.3% of the download size as measured here, and about 4.1 million settlement objects in
   [taginfo](https://taginfo.openstreetmap.org/tags/place=village) at about 1.2 KB each, with a margin for richer
   countries.
 - Build: 6 to 12 runner hours a week; use about 20 batches.
@@ -196,6 +228,5 @@ Build times of the same files varied between runs on this PC (for example Macedo
 2. Split large indexes (by first letters, or cities and towns apart from villages) and add a worldwide city index.
    Greece is already 506 KB gzipped; the largest countries would be many megabytes.
 3. Try one large extract (2 GB or more) and the multi-part United States to measure memory.
-4. Let a failing country keep its old files instead of blocking the whole publication.
-5. Check every country boundary: only MK, AL and GR have been built. The mappings added in `countries.json`
+4. Check every country boundary: only MK, AL and GR have been built. The mappings added in `countries.json`
    (Caribbean islands, Comoros, Saudi Arabia, United States parts) have not been built.

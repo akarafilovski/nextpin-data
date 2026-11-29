@@ -1,5 +1,13 @@
+# Environments and compiled files
 .venv/
+venv/
 __pycache__/
+*.pyc
+.env
+
+# Downloads, output and measurements
 cache/
 public/
 stats/
+*.osm.pbf
+*.part
