@@ -70,7 +70,7 @@ def check_town(document, entry):
         notable_over = notable_over or not place.get('notable')
     if any(count > KNOWN_LIMIT + OTHER_LIMIT for count in per_category.values()):
         problems.append('a category holds more than the limit')
-    if any(category not in per_category for category in document['capped']):
+    if any(category not in per_category for category in document.get('capped', ())):
         problems.append('capped names an empty category')
     return problems
 

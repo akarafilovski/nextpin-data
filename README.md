@@ -75,7 +75,8 @@ Example: town `N170792214` of MK is at `v1/MK/towns/214/N170792214.json`.
 
 `{format, licence, attribution, country, countryName, dataDate, towns: [entry]}`. Entries are ordered by kind
 (city, town, municipality, village, hamlet), then population (largest first), then name: matches in file order
-make good suggestions.
+make good suggestions. Population and a town's Wikidata id are not repeated here (the app does not read them from the
+index; the Wikidata id is in the town file).
 
 | Field | Meaning |
 |---|---|
@@ -86,18 +87,17 @@ make good suggestions.
 | `kind` | `city`, `town`, `municipality`, `village`, `hamlet` |
 | `latitude`, `longitude` | 5 decimals |
 | `region` | enclosing area, to tell equal names apart; optional (level per country in `countries.json`) |
-| `population` | optional, as mapped |
-| `wikidata` | optional, for the introduction |
 | `alt` | other map ids of the same town (usually its boundary relation, which Nominatim and old links use) |
 | `places` | number of places; **0 means there is no town file** |
 
 ### Town file
 
-`{format, licence, attribution, town, places, capped}`. It carries no date, so an unchanged town stays byte for byte
-the same between weekly builds; take the date from the index.
+`{format, licence, town, places, capped?}`. It carries no date, so an unchanged town stays byte for byte the same
+between weekly builds; take the date from the index. It is kept short because there are millions of these files: the
+full credit is in `manifest.json`, the indexes, `LICENSE.txt` and `ATTRIBUTION.txt`, the country name in the index.
 
-- `town`: the app's `Town`: `id, name, country, latitude, longitude, radiusMetres, wikidata?`
-- `capped`: categories with more places than were kept.
+- `town`: the app's `Town` without `country`: `id, name, latitude, longitude, radiusMetres, wikidata?`
+- `capped`: categories with more places than were kept; left out when none.
 - `places`: the app's `TownPlace`, ordered like the app orders them (notable first, then more details, then nearer):
 
 | Field | Notes |

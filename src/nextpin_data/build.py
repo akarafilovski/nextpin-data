@@ -283,14 +283,17 @@ def build_country(data, code, region_level, out_root, sources):
         entries.append(entry)
         if not places:
             continue
-        head = {'id': town['id'], 'name': town['name'], 'country': country_name,
+        # Short on purpose: there are millions of these files. The country's name and the full credit are in the index.
+        head = {'id': town['id'], 'name': town['name'],
                 'latitude': entry['latitude'], 'longitude': entry['longitude'],
                 'radiusMetres': RADIUS_BY_KIND[town['kind']]}
         if town['wikidata']:
             head['wikidata'] = town['wikidata']
         # No date inside: a town that did not change stays byte for byte the same from week to week.
-        body = dumps({'format': FORMAT, 'licence': LICENCE, 'attribution': ATTRIBUTION, 'town': head,
-                      'places': places, 'capped': capped})
+        document = {'format': FORMAT, 'licence': LICENCE, 'town': head, 'places': places}
+        if capped:
+            document['capped'] = capped
+        body = dumps(document)
         target = work / town_path(town['id'])
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(body)
@@ -304,6 +307,10 @@ def build_country(data, code, region_level, out_root, sources):
             unique[place['id']] = place
 
     entries.sort(key=lambda e: (KIND_RANK[e['kind']], -e.get('population', 0), e['name'], e['id']))
+    # Population only decides the order and the app does not read a town's Wikidata id from the index.
+    for entry in entries:
+        entry.pop('population', None)
+        entry.pop('wikidata', None)
     data_date = min(data.timestamps) if data.timestamps else None
     index = dumps({'format': FORMAT, 'licence': LICENCE, 'attribution': ATTRIBUTION, 'country': code,
                    'countryName': country_name, 'dataDate': data_date, 'towns': entries})

@@ -90,8 +90,13 @@ class Build(unittest.TestCase):
 
     def test_index_entry(self):
         grad = self.towns['N1000']
-        self.assertEqual((grad['name'], grad['localName'], grad['region'], grad['population'], grad['wikidata']),
-                         ('Grad', 'Град', 'West', 12000, 'Q10'))
+        self.assertEqual((grad['name'], grad['localName'], grad['region']), ('Grad', 'Град', 'West'))
+        # Only used for the order, or read from the town file: not repeated in the index.
+        self.assertNotIn('population', grad)
+        self.assertNotIn('wikidata', grad)
+        self.assertEqual(self.grad['town']['wikidata'], 'Q10')
+        self.assertNotIn('country', self.grad['town'])
+        self.assertNotIn('attribution', self.grad)
         self.assertEqual(grad['otherNames'], ['Qyteti'])
         self.assertEqual(grad['alt'], ['R103'])
         self.assertEqual(self.towns['N1001']['alt'], ['W14'])
