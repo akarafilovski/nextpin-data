@@ -1,6 +1,8 @@
 {
   "published": ["MK", "AL", "GR"],
   "countries": {
+    "MK": {"regionLevel": 7},
+    "AL": {"regionLevel": 6},
     "GR": {"regionLevel": 5},
     "XK": {"extracts": ["kosovo"]},
     "SM": {"extracts": ["italy"]},
