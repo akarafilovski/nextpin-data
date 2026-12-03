@@ -3,7 +3,7 @@
 Town data for NextPin, built in advance from OpenStreetMap extracts and served as static files: a town search
 index per country and one file per town with its places. A weekly GitHub Actions run publishes it with GitHub Pages
 at `https://<owner>.github.io/nextpin-data/v1/` (start with `v1/manifest.json`). Published countries: North
-Macedonia (MK), Albania (AL) and Greece (GR).
+Macedonia (MK), Albania (AL), Greece (GR) and Germany limited to Cologne (DE, see "A country limited to areas").
 
 ## Licences
 
@@ -70,6 +70,24 @@ data. The only package installed is `osmium` 4.3.2 (pyosmium); pip also installe
 | `stats/` | measurements of the last build of each country | no |
 | `countries.json` | published countries, region level, special cases | yes |
 | `state/` | extract sizes for batching; `manifest.json` of the last publication (written by CI) | yes |
+
+## A country limited to areas
+
+Some extracts are too large to read whole (Germany: 4.6 GB). A country can instead be built from a smaller extract and
+limited to chosen areas, by the Wikidata id of their administrative boundary, in `countries.json`:
+
+```json
+"DE": {"extracts": ["koeln-regbez"], "areas": ["Q365"], "name": "Germany (Cologne only)", "regionLevel": 9}
+```
+
+- Only settlements inside those boundaries are built (Cologne has 1 city, 10 villages and 4 hamlets). Every area must
+  be in the extract, or the build fails and builds nothing.
+- `name` is required and is what `index.json` and `manifest.json` call the country, so it never reads as the whole
+  country. `meta.json` and the manifest entry also carry `"coverage":"partial"` and `"areas":["Cologne"]`; whole
+  countries have neither field.
+- Names written with umlauts also get their spelling without them in `otherNames` (Köln: Koeln), because the app's
+  search drops accents (Köln = Koln) but does not read "ö" as "oe".
+- Wider coverage later: add ids to `areas`, or replace the entry by a normal one when the whole country can be built.
 
 ## Output format (version 1)
 

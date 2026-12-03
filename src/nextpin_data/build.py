@@ -6,11 +6,12 @@ import shutil
 from pathlib import Path
 
 from . import FORMAT
+from . import countries
 from .categories import (CATEGORIES, KIND_RANK, KNOWN_LIMIT, NEAREST_CATEGORIES, OTHER_LIMIT, RADIUS_BY_KIND,
                          recognise)
 from .extract import is_national
-from .geo import Area, Grid, distance
-from .text import clean, flatten, web_address
+from .geo import Area, Grid, Union, distance
+from .text import clean, flatten, german_spelling, web_address
 
 ATTRIBUTION = '© OpenStreetMap contributors'
 LICENCE = 'ODbL-1.0'
@@ -218,18 +219,26 @@ def town_path(identifier):
     return f'towns/{shard(identifier)}/{identifier}.json'
 
 
+def other_names(town):
+    """More names to search by (at most 8): the spelling without umlauts first, then the names of the map."""
+    shown = (town['name'], town['local'])
+    candidates = [german_spelling(value) for value in shown]
+    for key in OTHER_NAME_KEYS:
+        candidates.extend(clean(value, 90) for value in town['tags'].get(key, '').split(';'))
+    others = []
+    for value in candidates:
+        if value and value not in shown and value not in others:
+            others.append(value)
+    return others[:8]
+
+
 def index_entry(town, region, count):
     entry = {'id': town['id'], 'name': town['name']}
     if town['local'] != town['name']:
         entry['localName'] = town['local']
-    others = []
-    for key in OTHER_NAME_KEYS:
-        for value in town['tags'].get(key, '').split(';'):
-            value = clean(value, 90)
-            if value and value not in (town['name'], town['local']) and value not in others:
-                others.append(value)
+    others = other_names(town)
     if others:
-        entry['otherNames'] = others[:8]
+        entry['otherNames'] = others
     entry.update(kind=town['kind'], latitude=round(town['lat'], 5), longitude=round(town['lon'], 5))
     if region and region != town['name']:
         entry['region'] = region
@@ -244,15 +253,33 @@ def index_entry(town, region, count):
     return entry
 
 
-def build_country(data, code, region_level, out_root, sources):
-    """Writes out_root/<code>/ and returns the statistics. The old folder is replaced only when all went well."""
+def country_shape(data, code):
+    """(area, name, boundary ways missing, names of the limiting areas) of what is built for a country.
+
+    Normally this is the country itself. A country limited to areas (countries.json) is only those areas, under the
+    name given there, and every one of them has to be in the extract.
+    """
+    if data.areas:
+        found = {tags['wikidata']: (tags, members) for tags, members in data.boundaries.values()
+                 if tags.get('wikidata') in data.areas and tags.get('boundary') == 'administrative'}
+        absent = sorted(data.areas - set(found))
+        if absent:
+            raise ValueError(f'no boundary for {" ".join(absent)} in the extract')
+        shapes = [area_of(data, found[item][1]) for item in sorted(found)]
+        names = [english(found[item][0]) for item in sorted(found)]
+        return Union(area for area, _ in shapes), countries.limited_name(code), sum(m for _, m in shapes), names
     national = sorted((value[0]['admin_level'], ident, value) for ident, value in data.boundaries.items()
                       if is_national(value[0], code))
     if not national:
         raise ValueError(f'no country boundary with code {code} in the extract')
-    country_tags, country_members = national[0][2]
-    country_area, boundary_missing = area_of(data, country_members)
-    country_name = english(country_tags)
+    tags, members = national[0][2]
+    area, missing = area_of(data, members)
+    return area, english(tags), missing, []
+
+
+def build_country(data, code, region_level, out_root, sources):
+    """Writes out_root/<code>/ and returns the statistics. The old folder is replaced only when all went well."""
+    country_area, country_name, boundary_missing, limited_to = country_shape(data, code)
 
     regions, regions_skipped = [], 0
     for _, (tags, members) in sorted(data.boundaries.items()):
@@ -339,6 +366,10 @@ def build_country(data, code, region_level, out_root, sources):
     meta = {'country': code, 'name': country_name, 'dataDate': data_date, 'index': f'{code}/index.json',
             'towns': len(entries), 'townsWithPlaces': sizes['townFiles'], 'places': len(unique),
             'bytes': sizes['townBytes'] + len(index), 'sha256': digest.hexdigest(), 'sources': sources}
+    if limited_to:
+        # Said in the manifest, so that no reader takes a few areas for the whole country.
+        meta.update(coverage='partial', areas=limited_to)
+        stats['limitedTo'] = limited_to
     (work / 'meta.json').write_bytes(dumps(meta))
 
     final = out_root / code

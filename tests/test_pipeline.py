@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE.parent / 'src'))
 from nextpin_data import cli, countries, world  # noqa: E402
 from nextpin_data.carry import carry, http_get  # noqa: E402
 from nextpin_data.geo import Area, distance  # noqa: E402
-from nextpin_data.text import clean, web_address  # noqa: E402
+from nextpin_data.text import clean, german_spelling, web_address  # noqa: E402
 from nextpin_data.validate import check_all  # noqa: E402
 
 FIXTURE = HERE / 'fixtures' / 'tiny.osm'
@@ -39,6 +39,11 @@ class Text(unittest.TestCase):
         for bad in ('javascript:alert(1)', 'data:text/html,x', 'see facebook', 'https://a b', 'https://a"b',
                     'https://ok.example\n<x>', 'https://' + 'a' * 600, '', None):
             self.assertIsNone(web_address(bad), bad)
+
+    def test_umlauts_spelled_out(self):
+        self.assertEqual(german_spelling('Köln'), 'Koeln')
+        self.assertEqual(german_spelling('Düsseldorf Große'), 'Duesseldorf Grosse')
+        self.assertIsNone(german_spelling('Cologne'))
 
     def test_clean_cuts_like_the_app(self):
         self.assertEqual(clean('  a   b\n', 90), 'a b')
@@ -212,6 +217,44 @@ class Build(unittest.TestCase):
         code = cli.main(['build', 'ZZ', '--input', str(FIXTURE), '--out', str(self.out), '--stats', str(self.temp / 'stats')])
         self.assertEqual(code, 1)
         self.assertEqual(tree(self.out), before)
+
+
+class LimitedToAreas(unittest.TestCase):
+    """A country built from an extract but limited to chosen areas (by Wikidata id), published under its own name."""
+
+    def build(self, areas):
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder, True)
+        self.addCleanup(setattr, countries, 'config', countries.config)
+        countries.config = lambda: {'countries': {'XT': {'areas': areas, 'name': 'Testland (Grad only)'}}, 'skip': []}
+        code = cli.main(['build', 'XT', '--input', str(FIXTURE), '--out', str(folder / 'v1'), '--stats', str(folder / 'stats')])
+        return code, folder / 'v1'
+
+    def test_only_the_area_is_built_and_says_so(self):
+        code, out = self.build(['Q10'])
+        self.assertEqual(code, 0)
+        index = read(out / 'XT' / 'index.json')
+        self.assertEqual(index['countryName'], 'Testland (Grad only)')
+        self.assertEqual([t['id'] for t in index['towns']], ['N1000'])
+        entry = read(out / 'manifest.json')['countries']['XT']
+        self.assertEqual((entry['coverage'], entry['areas'], entry['towns']), ('partial', ['Град'], 1))
+        self.assertEqual(check_all(out), [])
+
+    def test_a_whole_country_says_nothing_about_coverage(self):
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder, True)
+        self.assertNotIn('coverage', read(run_build(folder) / 'manifest.json')['countries']['XT'])
+
+    def test_missing_area_fails_and_builds_nothing(self):
+        code, out = self.build(['Q10', 'Q404'])
+        self.assertEqual(code, 1)
+        self.assertFalse((out / 'XT').exists())
+
+    def test_name_is_required(self):
+        self.addCleanup(setattr, countries, 'config', countries.config)
+        countries.config = lambda: {'countries': {'XT': {'areas': ['Q10']}}}
+        with self.assertRaises(ValueError):
+            countries.limited_name('XT')
 
 
 class Carry(unittest.TestCase):

@@ -82,3 +82,13 @@ class Area:
             if (lat1 > lat) != (lat2 > lat) and lon < lon1 + (lat - lat1) / (lat2 - lat1) * (lon2 - lon1):
                 inside = not inside
         return inside
+
+
+class Union:
+    """Several areas taken as one."""
+
+    def __init__(self, areas):
+        self.areas = list(areas)
+
+    def contains(self, lat, lon):
+        return any(area.contains(lat, lon) for area in self.areas)

@@ -22,6 +22,19 @@ def region_level(code):
     return config()['countries'].get(code, {}).get('regionLevel', DEFAULT_REGION_LEVEL)
 
 
+def limited_areas(code):
+    """Wikidata ids of the areas a country is limited to ([] = the whole country is built)."""
+    return config()['countries'].get(code, {}).get('areas', [])
+
+
+def limited_name(code):
+    """The name published for a country limited to areas, so that nobody takes it for the whole country."""
+    rule = config()['countries'].get(code, {})
+    if 'areas' in rule and 'name' not in rule:
+        raise ValueError(f'{code} is limited to areas and needs a "name" in countries.json')
+    return rule.get('name')
+
+
 def extracts_for(code, index):
     rule = config()['countries'].get(code, {})
     if 'extracts' in rule:

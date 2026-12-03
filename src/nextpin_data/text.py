@@ -15,6 +15,15 @@ def flatten(value):
     return _SPACES.sub(' ', value or '').strip(' ')
 
 
+_GERMAN = str.maketrans({'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'Ä': 'Ae', 'Ö': 'Oe', 'Ü': 'Ue', 'ß': 'ss'})
+
+
+def german_spelling(value):
+    """Köln as Koeln: the way umlauts are written without them. The app's search drops accents (Köln = Koln) only."""
+    spelled = value.translate(_GERMAN)
+    return spelled if spelled != value else None
+
+
 def cut(value, maximum):
     """Like JavaScript's slice, counted in UTF-16 units, but never leaving half a character."""
     return value.encode('utf-16-le', 'replace')[:maximum * 2].decode('utf-16-le', 'ignore')

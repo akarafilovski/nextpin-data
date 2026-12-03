@@ -8,7 +8,8 @@ from .categories import PLACE_TAGS, POI_TAGS, RADIUS_BY_KIND, recognise
 
 
 class Collected:
-    def __init__(self):
+    def __init__(self, areas=()):
+        self.areas = frozenset(areas)  # Wikidata ids of the areas the country is limited to
         self.pois = {}          # (type letter, id) -> tags
         self.settlements = {}   # (type letter, id) -> tags
         self.boundaries = {}    # relation id -> (tags, [(member type, ref, role)])
@@ -34,12 +35,11 @@ def is_national(tags, country):
             and country in (tags.get('ISO3166-1:alpha2'), tags.get('ISO3166-1')))
 
 
-def _boundary_with_lines(tags, country, region_level):
-    """True for the boundaries whose shape is needed: the country itself and its regions."""
-    level = tags.get('admin_level')
-    if is_national(tags, country):
+def _boundary_with_lines(tags, country, region_level, areas):
+    """True for the boundaries whose shape is needed: the country itself, the areas it is limited to, its regions."""
+    if is_national(tags, country) or tags.get('wikidata') in areas:
         return True
-    return level == str(region_level)
+    return tags.get('admin_level') == str(region_level)
 
 
 def header_timestamp(path):
@@ -76,7 +76,7 @@ def collect(path, country, region_level, into):
             need_nodes.update(ref for kind, ref, _ in members if kind == 'n')
         if not is_admin:
             continue
-        if _boundary_with_lines(tags, country, region_level):
+        if _boundary_with_lines(tags, country, region_level, into.areas):
             into.boundaries[relation.id] = (tags, members)
             need_ways.update(ref for kind, ref, role in members if kind == 'w' and role in ('outer', 'inner', ''))
         else:

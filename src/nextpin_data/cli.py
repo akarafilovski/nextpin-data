@@ -60,7 +60,7 @@ def build(args):
 
 def build_one(args, code, index, plan, uses):
     started = time.monotonic()
-    data, sources, timing = Collected(), [], {'downloadSeconds': 0.0, 'readSeconds': 0.0}
+    data, sources, timing = Collected(countries.limited_areas(code)), [], {'downloadSeconds': 0.0, 'readSeconds': 0.0}
     level = countries.region_level(code)
     for part in args.input or plan[code]:
         if args.input:

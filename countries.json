@@ -1,10 +1,11 @@
 {
-  "published": ["MK", "AL", "GR"],
+  "published": ["MK", "AL", "GR", "DE"],
   "skip": ["AQ"],
   "countries": {
     "MK": {"regionLevel": 7},
     "AL": {"regionLevel": 6},
     "GR": {"regionLevel": 5},
+    "DE": {"extracts": ["koeln-regbez"], "areas": ["Q365"], "name": "Germany (Cologne only)", "regionLevel": 9},
     "AG": {"extracts": ["central-america"]},
     "BB": {"extracts": ["central-america"]},
     "DM": {"extracts": ["central-america"]},
