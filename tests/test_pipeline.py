@@ -9,7 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'src'))
 
-from nextpin_data import cli, countries, world  # noqa: E402
+from nextpin_data import cli, countries, download, world  # noqa: E402
 from nextpin_data.carry import carry, http_get  # noqa: E402
 from nextpin_data.geo import Area, distance  # noqa: E402
 from nextpin_data.text import clean, german_spelling, web_address  # noqa: E402
@@ -413,6 +413,18 @@ class World(unittest.TestCase):
         fetched.clear()
         self.assertEqual(cli.main(command[:-1] + ['100000000']), 2)
         self.assertEqual(fetched, [])
+
+
+class Redirects(unittest.TestCase):
+    def test_http_redirect_on_the_trusted_host_is_asked_for_over_https(self):
+        got = download.secure_redirect('http://download.geofabrik.de/europe/x/x-261203.osm.pbf')
+        self.assertEqual(got, 'https://download.geofabrik.de/europe/x/x-261203.osm.pbf')
+
+    def test_other_addresses_are_left_alone_and_later_refused(self):
+        for url in ('https://download.geofabrik.de/a', 'http://example.com/a', 'https://example.com/a'):
+            self.assertEqual(download.secure_redirect(url), url)
+        with self.assertRaises(ValueError):
+            download._open('https://example.com/a')
 
 
 if __name__ == '__main__':

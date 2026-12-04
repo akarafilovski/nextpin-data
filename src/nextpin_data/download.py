@@ -6,7 +6,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 
 HOST = 'download.geofabrik.de'
 INDEX_URL = f'https://{HOST}/index-v1-nogeom.json'
@@ -21,11 +21,25 @@ def _trusted(url):
     return urlsplit(url).scheme == 'https' and urlsplit(url).hostname == HOST
 
 
+def secure_redirect(url):
+    """The server sometimes names its own dated file with http:// in a redirect: ask for the same address over https."""
+    parts = urlsplit(url)
+    return urlunsplit(('https',) + tuple(parts[1:])) if parts.scheme == 'http' and parts.hostname == HOST else url
+
+
+class _Redirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return super().redirect_request(req, fp, code, msg, headers, secure_redirect(newurl))
+
+
+_OPENER = urllib.request.build_opener(_Redirects)
+
+
 def _open(url, method='GET'):
     if not _trusted(url):
         raise ValueError(f'refusing to download from {url}')
     request = urllib.request.Request(url, headers={'User-Agent': AGENT}, method=method)
-    response = _retry(lambda: urllib.request.urlopen(request, timeout=120), url)
+    response = _retry(lambda: _OPENER.open(request, timeout=120), url)
     if not _trusted(response.geturl()):
         response.close()
         raise ValueError(f'redirected away from {HOST}')
